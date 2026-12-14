@@ -1,192 +1,222 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { EvaluatedLot } from "@/lib/types";
+import { useState } from "react";
+import { ArrowRight, CheckCircle2, ShieldAlert, PauseCircle } from "lucide-react";
+import type { EvaluationSummary, HarvestVerdict } from "@/lib/types";
 
-const MINUS = "\u2212";
-
-function fmtUsd(val: number, signed = false): string {
-  const abs = Math.abs(val).toFixed(2);
-  if (val < 0) return `${MINUS}$${abs}`;
-  if (signed && val > 0) return `+$${abs}`;
-  return `$${abs}`;
+interface PresetScenario {
+  id: string;
+  label: string;
+  sublabel: string;
+  summary: EvaluationSummary;
 }
 
-function badgeClass(verdict: string): string {
+interface HeroSimulatorProps {
+  scenarios: PresetScenario[];
+}
+
+function fmtUsd(value: number | null | undefined) {
+  if (value == null || !Number.isFinite(value)) return "—";
+  const abs = Math.abs(value).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  return value < 0 ? `\u2212$${abs}` : `$${abs}`;
+}
+
+function verdictStyle(verdict: HarvestVerdict) {
   switch (verdict) {
     case "HARVEST":
-      return "border-[#15803d]/25 bg-[#15803d]/10 text-[#15803d]";
+      return {
+        badge: "bg-[#15803d]/20 text-[#33e9da] border-[#33e9da]/30",
+        label: "HARVEST",
+      };
     case "SKIP_COST":
-      return "border-[#b45309]/25 bg-[#b45309]/10 text-[#b45309]";
+      return {
+        badge: "bg-[#c7175f]/20 text-[#ff7ab0] border-[#c7175f]/40",
+        label: "SKIP_COST",
+      };
     case "SKIP_COOLDOWN":
-      return "border-[#6d4fd8]/25 bg-[#6d4fd8]/10 text-[#6d4fd8]";
+      return {
+        badge: "bg-[#6d4fd8]/25 text-[#c4b5fd] border-[#6d4fd8]/40",
+        label: "SKIP_COOLDOWN",
+      };
+    case "HOLD_GAIN":
+      return {
+        badge: "bg-white/10 text-[#cfd6e3] border-white/15",
+        label: "HOLD_GAIN",
+      };
     default:
-      return "border-[#d6d6dc] bg-[#f1f1f3] text-[#5a5a64]";
+      return {
+        badge: "bg-white/10 text-[#cfd6e3] border-white/15",
+        label: verdict,
+      };
   }
 }
 
-export function HeroSimulator({
-  lots15at25,
-  lots10at25,
-  lots15at35,
-}: {
-  lots15at25: EvaluatedLot[];
-  lots10at25: EvaluatedLot[];
-  lots15at35: EvaluatedLot[];
-}) {
-  const [preset, setPreset] = useState<"default" | "flip10" | "tax35">("default");
-  const [selectedId, setSelectedId] = useState<string>("lot-jito-peak");
+export function HeroSimulator({ scenarios }: HeroSimulatorProps) {
+  const [scenarioIdx, setScenarioIdx] = useState(0);
+  const current = scenarios[scenarioIdx] ?? scenarios[0];
+  const [selectedLotId, setSelectedLotId] = useState(
+    current?.summary.results[0]?.id ?? ""
+  );
 
-  const activeLots =
-    preset === "flip10" ? lots10at25 : preset === "tax35" ? lots15at35 : lots15at25;
-  const selected =
-    activeLots.find((l) => l.id === selectedId) || activeLots[0];
+  if (!current) return null;
+
+  const activeLot =
+    current.summary.results.find((l) => l.id === selectedLotId) ??
+    current.summary.results[0];
 
   return (
-    <div className="edge edge-cobalt glass rounded-3xl p-5 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#d6d6dc]/70 pb-4">
-        <div>
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#1f4fe0]">
-            LIVE LOT SIMULATOR · REAL 2026 COINGECKO DATA
+    <div className="overflow-hidden rounded-[6px] border border-white/12 bg-[#0c1424] text-white shadow-2xl">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 bg-[#090b11] px-5 py-4 sm:px-6">
+        <div className="flex items-center gap-2.5">
+          <span className="h-2 w-2 rounded-full bg-[#33e9da]" />
+          <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#8c9bb5] uppercase">
+            Live Deterministic Evaluator ·{" "}
+            {current.summary.serverUtcIso.slice(0, 10)}
           </span>
-          <h2 className="mt-0.5 text-sm font-semibold text-[#1c1c1f]">
-            Test how policy rules gate real Solana LST lots
-          </h2>
         </div>
 
-        <div className="inline-flex rounded-full border border-[#d6d6dc] bg-[#f1f1f3] p-0.5 font-mono text-[11px]">
-          <button
-            type="button"
-            onClick={() => setPreset("default")}
-            className={`rounded-full px-2.5 py-1 transition ${
-              preset === "default"
-                ? "bg-[#1c1c1f] text-white"
-                : "text-[#5a5a64] hover:text-[#1c1c1f]"
-            }`}
-          >
-            25% · 1.5×
-          </button>
-          <button
-            type="button"
-            onClick={() => setPreset("flip10")}
-            className={`rounded-full px-2.5 py-1 transition ${
-              preset === "flip10"
-                ? "bg-[#1f4fe0] text-white"
-                : "text-[#5a5a64] hover:text-[#1c1c1f]"
-            }`}
-          >
-            25% · 1.0×
-          </button>
-          <button
-            type="button"
-            onClick={() => setPreset("tax35")}
-            className={`rounded-full px-2.5 py-1 transition ${
-              preset === "tax35"
-                ? "bg-[#1f4fe0] text-white"
-                : "text-[#5a5a64] hover:text-[#1c1c1f]"
-            }`}
-          >
-            35% · 1.5×
-          </button>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {scenarios.map((s, idx) => {
+            const active = idx === scenarioIdx;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setScenarioIdx(idx)}
+                className={`btn-tactile rounded-[4px] border px-3 py-1.5 font-mono text-[11px] font-medium transition-colors ${
+                  active
+                    ? "border-[#c7175f] bg-[#c7175f] text-white"
+                    : "border-white/15 bg-white/5 text-[#cfd6e3] hover:border-white/30 hover:text-white"
+                }`}
+              >
+                {s.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Lot selector pills */}
-      <div className="mt-4 grid gap-2 sm:grid-cols-3">
-        {activeLots.slice(0, 4).filter((l) => l.id !== "lot-jito-mid").map((lot) => {
-          const isSel = selected?.id === lot.id;
-          return (
-            <button
-              key={lot.id}
-              type="button"
-              onClick={() => setSelectedId(lot.id)}
-              className={`rounded-2xl border p-3 text-left spring-transition ${
-                isSel
-                  ? "border-[#1f4fe0] bg-[#eaf0fd]/80"
-                  : "border-[#d6d6dc] bg-white/75 hover:border-[#1c1c1f]/30"
-              }`}
-            >
+      <div className="grid gap-0 lg:grid-cols-[1.2fr_1fr]">
+        <div className="divide-y divide-white/10 border-b border-white/10 lg:border-r lg:border-b-0">
+          {current.summary.results.map((lot) => {
+            const selected = activeLot?.id === lot.id;
+            const style = verdictStyle(lot.verdict);
+            const bps = lot.citations?.roundTripBps;
+            return (
+              <button
+                key={lot.id}
+                type="button"
+                onClick={() => setSelectedLotId(lot.id)}
+                className={`flex w-full items-center justify-between gap-4 px-5 py-3.5 text-left transition-colors sm:px-6 ${
+                  selected ? "bg-white/[0.06]" : "hover:bg-white/[0.03]"
+                }`}
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-[14px] font-medium text-white">
+                      {lot.quantity} {lot.asset}
+                    </span>
+                    <span className="font-mono text-[11px] text-[#8c9bb5]">
+                      {lot.acquiredDateUtc}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 truncate text-[12px] text-[#8c9bb5]">
+                    {lot.toAsset && bps != null
+                      ? `Twin: ${lot.toAsset} (${bps.toFixed(2)} bps)`
+                      : lot.skippedTwins[0]?.reason ?? lot.reason}
+                  </p>
+                </div>
+
+                <div className="flex shrink-0 items-center gap-3">
+                  <span
+                    className={`tabular-nums font-mono text-[13px] font-medium ${
+                      (lot.unrealizedPnlUsd ?? 0) < 0
+                        ? "text-[#ff7ab0]"
+                        : "text-[#33e9da]"
+                    }`}
+                  >
+                    {fmtUsd(lot.unrealizedPnlUsd)}
+                  </span>
+                  <span
+                    className={`rounded-[4px] border px-2 py-0.5 font-mono text-[10px] font-medium ${style.badge}`}
+                  >
+                    {style.label}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-col justify-between gap-6 bg-[#07090f] p-5 sm:p-6">
+          {activeLot && (
+            <div className="space-y-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-[#1c1c1f]">
-                  {lot.quantity} {lot.asset}
+                <span className="font-mono text-[11px] tracking-[0.06em] text-[#8c9bb5] uppercase">
+                  Lot Inspection · {activeLot.id}
                 </span>
-                <span
-                  className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold ${badgeClass(
-                    lot.verdict
-                  )}`}
-                >
-                  {lot.verdict}
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#33e9da]">
+                  {activeLot.verdict === "HARVEST" ? (
+                    <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  ) : activeLot.verdict === "SKIP_COOLDOWN" ? (
+                    <PauseCircle className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  ) : (
+                    <ShieldAlert className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  )}
+                  {activeLot.verdict}
                 </span>
               </div>
-              <div className="mt-1.5 font-mono text-[11px] tabular-nums text-[#5a5a64]">
-                {lot.acquiredDateUtc} · {fmtUsd(lot.unrealizedPnlUsd ?? 0)}
-              </div>
-            </button>
-          );
-        })}
-      </div>
 
-      {/* Selected Lot Readout */}
-      {selected && (
-        <div className="mt-4 rounded-2xl border border-[#d6d6dc] bg-white/90 p-4">
-          <div className="grid gap-3 sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3">
+                <div className="rounded-[4px] border border-white/10 bg-white/[0.03] p-3">
+                  <div className="text-[11px] text-[#8c9bb5]">Est. Tax Saving</div>
+                  <div className="mt-1 tabular-nums text-[20px] font-semibold text-white">
+                    {fmtUsd(activeLot.estimatedTaxSavingUsd)}
+                  </div>
+                </div>
+                <div className="rounded-[4px] border border-white/10 bg-white/[0.03] p-3">
+                  <div className="text-[11px] text-[#8c9bb5]">Switch Cost</div>
+                  <div className="mt-1 tabular-nums text-[20px] font-semibold text-[#cfd6e3]">
+                    {fmtUsd(activeLot.totalSwitchCostUsd)}
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-[13px] leading-relaxed text-[#cfd6e3]">
+                {activeLot.reason}
+              </p>
+
+              {activeLot.skippedTwins.length > 0 && (
+                <div className="rounded-[4px] border border-[#6d4fd8]/35 bg-[#6d4fd8]/10 px-3 py-2 font-mono text-[11px] text-[#d8ccff]">
+                  Guardrail: {activeLot.skippedTwins[0].asset} excluded —{" "}
+                  {activeLot.skippedTwins[0].reason}
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className="flex items-center justify-between border-t border-white/10 pt-4">
             <div>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-[#7c7c88]">
-                CG BASIS
-              </span>
-              <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#1c1c1f]">
-                {selected.costBasisUsd != null ? fmtUsd(selected.costBasisUsd) : "—"}
+              <div className="font-mono text-[10px] tracking-[0.06em] text-[#8c9bb5] uppercase">
+                Total Net Harvest Benefit
+              </div>
+              <div className="tabular-nums text-[18px] font-bold text-[#33e9da]">
+                {fmtUsd(current.summary.totals.totalNetBenefitUsd)}
               </div>
             </div>
-            <div>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-[#7c7c88]">
-                EST. TAX SAVING
-              </span>
-              <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#15803d]">
-                {selected.estimatedTaxSavingUsd != null
-                  ? fmtUsd(selected.estimatedTaxSavingUsd)
-                  : "—"}
-              </div>
-            </div>
-            <div>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-[#7c7c88]">
-                JUPITER COST
-              </span>
-              <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#1c1c1f]">
-                {selected.totalSwitchCostUsd != null
-                  ? `$${selected.totalSwitchCostUsd.toFixed(4)}`
-                  : "—"}
-              </div>
-            </div>
-            <div>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-[#7c7c88]">
-                REPLACEMENT TWIN
-              </span>
-              <div className="mt-1 font-mono text-sm font-semibold text-[#1f4fe0]">
-                {selected.toAsset ? `${selected.fromAsset} → ${selected.toAsset}` : "HELD / BLOCKED"}
-              </div>
-            </div>
+            <Link
+              href="/app"
+              className="btn-tactile inline-flex items-center gap-1.5 rounded-[4px] bg-[#c7175f] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#ad1252]"
+            >
+              Execute on Devnet
+              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
+            </Link>
           </div>
-
-          <p className="mt-3 border-t border-[#d6d6dc]/60 pt-2.5 text-xs leading-relaxed text-[#5a5a64]">
-            {selected.reason}
-          </p>
         </div>
-      )}
-
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <span className="font-mono text-[11px] text-[#7c7c88]">
-          Informational only — not tax advice
-        </span>
-        <Link
-          href="/app"
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#1f4fe0] px-4 py-2 text-xs font-medium text-white shadow-sm spring-transition hover:bg-blue-700"
-        >
-          Open Full Agent Console
-          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-        </Link>
       </div>
     </div>
   );

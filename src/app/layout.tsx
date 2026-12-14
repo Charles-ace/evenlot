@@ -1,31 +1,26 @@
 import type { Metadata } from "next";
-import { Archivo, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { DM_Sans, JetBrains_Mono } from "next/font/google";
+import { APP_NAME } from "@/lib/config";
 import "./globals.css";
-import { APP_NAME, APP_TAGLINE } from "@/lib/config";
 
-const archivo = Archivo({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-archivo",
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  weight: ["400", "500", "700"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: `${APP_NAME} — ${APP_TAGLINE}`,
-  description: APP_TAGLINE,
+  title: `${APP_NAME} — Autonomous Solana LST Tax-Loss Harvesting`,
+  description:
+    "Deterministic tax compliance and automated LST-to-LST loss harvesting on Solana. Grounded in CoinGecko market data, Jupiter Swap v2 quotes, and scoped SPL ApproveChecked delegation.",
 };
 
 export default function RootLayout({
@@ -34,11 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${archivo.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
-    >
-      <body className="min-h-screen font-sans antialiased bg-[#f1f1f3] text-[#1c1c1f]">
+    <html lang="en" className={`${dmSans.variable} ${jetbrainsMono.variable}`}>
+      <body className="min-h-screen bg-[#fefefc] text-[#0c1424] antialiased selection:bg-[#c7175f] selection:text-white">
         {children}
       </body>
     </html>

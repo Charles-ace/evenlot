@@ -1,154 +1,220 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #f1f1f3;
-  --color-surface: #ffffff;
-  --color-ink: #1c1c1f;
-  --color-muted: #5a5a64;
-  --color-faint: #7c7c88;
-  --color-line: #d6d6dc;
-  --color-accent: #1f4fe0;
-  --color-approved: #15803d;
-  --color-reserved: #6d4fd8;
-  --color-unresolved: #b45309;
-  --color-settled: #0f766e;
-  --color-denied: #c8201a;
+  /* Taxbit-aligned surface & ink palette */
+  --color-obsidian: #090b11;
+  --color-midnight: #07090f;
+  --color-scrim: #0c1424;
+  --color-offwhite: #fefefc;
+  --color-paper: #ffffff;
+  --color-softgray: #f6f7fa;
+  --color-well: #f1f3f7;
+  --color-stone: #f6f4ee;
+  --color-line: #e3e8ef;
+  --color-line-dark: rgba(255, 255, 255, 0.12);
 
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  /* Ink */
+  --color-ink: #0c1424;
+  --color-ink-2: #4f5d75;
+  --color-ink-3: #6b7a92;
+  --color-ink-on-dark-muted: #8c9bb5;
+
+  /* Brand & semantic accents */
+  --color-magenta: #c7175f;
+  --color-magenta-hover: #ad1252;
+  --color-magenta-soft: rgba(199, 23, 95, 0.08);
+  --color-teal: #33e9da;
+  --color-plum: #3b2149;
+  --color-gain: #15803d;
+  --color-violet: #6d4fd8;
+  --color-amber: #b45309;
+  --color-danger: #c8201a;
+
+  /* Typography */
+  --font-sans: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Apple-style spring curves */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-press: cubic-bezier(0.2, 0, 0, 1);
 }
 
-:root {
-  --ease-spring: linear(
-    0, 0.0259, 0.0889, 0.1743, 0.2759, 0.3759, 0.4733, 0.5644, 0.6468, 0.7196,
-    0.7851, 0.8376, 0.8811, 0.9163, 0.9443, 0.9659, 0.9823, 0.9948, 1.0032,
-    1.0087, 1.0121, 1.0138, 1.0144, 1.0141, 1.0132, 1.012, 1.0106, 1.0091,
-    1.0077, 1.0064, 1.0052, 1.0041, 1.0032, 1.0024, 1.0018, 1.0013, 1.0008, 1
-  );
+html {
+  background-color: #090b11;
+  color: #0c1424;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-html,
 body {
-  background-color: #f1f1f3;
-  color: #1c1c1f;
-  overflow-x: clip;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-color: #fefefc;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-  font-feature-settings: "tnum", "zero";
 }
 
-button:not(:disabled) {
-  cursor: pointer;
+/* Apple-like tactile button response */
+.btn-tactile {
+  transition:
+    transform 140ms var(--ease-press),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 200ms ease,
+    opacity 180ms ease;
 }
 
-/* 8-layer stepped progressive top blur */
-.top-blur {
-  position: fixed;
-  z-index: 40;
-  inset: 0 0 auto 0;
-  height: 84px;
-  pointer-events: none;
-}
-.top-blur > div,
-.top-blur::before,
-.top-blur::after {
-  position: absolute;
-  inset: 0;
-}
-.top-blur::before {
-  content: "";
-  z-index: 1;
-  backdrop-filter: blur(0.5px);
-  mask: linear-gradient(to top, transparent 0%, #000 12.5%, #000 25%, transparent 37.5%);
-}
-.top-blur > div:nth-of-type(1) {
-  z-index: 2;
-  backdrop-filter: blur(1px);
-  mask: linear-gradient(to top, transparent 12.5%, #000 25%, #000 37.5%, transparent 50%);
-}
-.top-blur > div:nth-of-type(2) {
-  z-index: 3;
-  backdrop-filter: blur(2px);
-  mask: linear-gradient(to top, transparent 25%, #000 37.5%, #000 50%, transparent 62.5%);
-}
-.top-blur > div:nth-of-type(3) {
-  z-index: 4;
-  backdrop-filter: blur(4px);
-  mask: linear-gradient(to top, transparent 37.5%, #000 50%, #000 62.5%, transparent 75%);
-}
-.top-blur > div:nth-of-type(4) {
-  z-index: 5;
-  backdrop-filter: blur(8px);
-  mask: linear-gradient(to top, transparent 50%, #000 62.5%, #000 75%, transparent 87.5%);
-}
-.top-blur > div:nth-of-type(5) {
-  z-index: 6;
-  backdrop-filter: blur(16px);
-  mask: linear-gradient(to top, transparent 62.5%, #000 75%, #000 87.5%, transparent 100%);
-}
-.top-blur > div:nth-of-type(6) {
-  z-index: 7;
-  backdrop-filter: blur(32px);
-  mask: linear-gradient(to top, transparent 75%, #000 87.5%, #000 100%);
-}
-.top-blur::after {
-  content: "";
-  z-index: 8;
-  backdrop-filter: blur(64px);
-  mask: linear-gradient(to top, transparent 87.5%, #000 100%);
+.btn-tactile:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
-/* Cool Neutral Glass & Cobalt Tile Surfaces */
-.glass {
-  background: rgba(255, 255, 255, 0.76);
-  backdrop-filter: blur(18px) saturate(160%);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
-    0 1px 2px 0 rgba(28, 28, 31, 0.04);
+/* Apple-like card lift */
+.card-lift {
+  transition:
+    transform 280ms var(--ease-spring),
+    border-color 220ms ease,
+    box-shadow 280ms var(--ease-spring);
 }
 
-.glass-tile {
-  background: linear-gradient(135deg, #cfdcfb 0%, #eaf0fd 100%);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
-    0 2px 8px -2px rgba(31, 79, 224, 0.12);
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -12px rgba(12, 20, 36, 0.09);
 }
 
-/* 1px Masked Gradient Borders */
-.edge {
-  position: relative;
-}
-.edge::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  background: var(
-    --edge,
-    linear-gradient(135deg, rgba(28, 28, 31, 0.16), rgba(28, 28, 31, 0.04), rgba(28, 28, 31, 0.12))
+/* Faint 4-column dashed architectural grid behind light Taxbit sections */
+.arch-grid {
+  background-image: linear-gradient(
+    to right,
+    rgba(227, 232, 239, 0.7) 1px,
+    transparent 1px
   );
-  pointer-events: none;
-}
-.edge-cobalt {
-  --edge: linear-gradient(135deg, rgba(31, 79, 224, 0.42), rgba(31, 79, 224, 0.08), rgba(31, 79, 224, 0.28));
+  background-size: 25% 100%;
 }
 
-.spring-transition {
-  transition: transform 280ms var(--ease-spring), background-color 180ms ease, border-color 180ms ease;
+/* Horizontal logo marquee */
+@keyframes marquee-x {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-x {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 34s linear infinite;
+}
+
+.animate-marquee-x:hover {
+  animation-play-state: paused;
+}
+
+/* Vertical regulations/guardrails ticker */
+@keyframes marquee-y {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-marquee-y {
+  animation: marquee-y 22s linear infinite;
+}
+
+.animate-marquee-y:hover {
+  animation-play-state: paused;
+}
+
+/* Scroll reveal */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 560ms var(--ease-spring),
+    transform 560ms var(--ease-spring);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Apple-like translucent sticky navbars */
+.nav-glass-dark {
+  background: rgba(9, 11, 17, 0.78);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav-glass-light {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid #e3e8ef;
+}
+
+/* Custom tactile range slider */
+input[type="range"].apple-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: #e3e8ef;
+  outline: none;
+}
+
+input[type="range"].apple-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #c7175f;
+  box-shadow: 0 2px 6px rgba(12, 20, 36, 0.16);
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+input[type="range"].apple-range::-webkit-slider-thumb:active {
+  transform: scale(1.12);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-x,
+  .animate-marquee-y {
+    animation: none;
+  }
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .card-lift:hover,
+  .btn-tactile:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .nav-glass-dark {
+    background: #090b11;
+    backdrop-filter: none;
+  }
+  .nav-glass-light {
+    background: #ffffff;
+    backdrop-filter: none;
   }
 }
