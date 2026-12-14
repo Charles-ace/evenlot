@@ -1,0 +1,16 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Keypairs & wallets
+devnet-wallet.json
+*wallet*.json
+*keypair*.json
+
+# Temporary probes & build outputs
+probe_tmp/
+.next/
+dist/
+node_modules/
+.vercel/
