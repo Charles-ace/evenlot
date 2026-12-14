@@ -1,0 +1,26 @@
+{
+  "testName": "SPL_DELEGATE_ALLOWANCE_CAP_NEGATIVE_PROOF",
+  "asset": "dev-JitoSOL",
+  "mint": "6DA7oc1tn35YVCk8Z1hPcdaCadPQ33szsj8cQh2bGRzy",
+  "ownerPubkey": "9tvVntPTCLcDBcjeYe1PnRo8DQBH3U82X72BzAyr3SJ9",
+  "agentPubkey": "3MNxC5GcKV35adWGMKV1KgXoBrdxAsKZwL9Ekz4B3jNb",
+  "setupApproveSignature": "4PXRbQZfBiStadT89mBav9vmJS76TwYccEJL4phR5pNdxnFBat4VatUd3N1HTkHjCGwXigyUWH3GAW5eLP2cPTrB",
+  "setupExplorerUrl": "https://explorer.solana.com/tx/4PXRbQZfBiStadT89mBav9vmJS76TwYccEJL4phR5pNdxnFBat4VatUd3N1HTkHjCGwXigyUWH3GAW5eLP2cPTrB?cluster=devnet",
+  "fundedBalanceRaw": "25000000001",
+  "approvedCapRaw": "25000000000",
+  "attemptedAmountRaw": "25000000001",
+  "simulationErr": {
+    "InstructionError": [
+      0,
+      {
+        "Custom": 1
+      }
+    ]
+  },
+  "logs": [
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [1]",
+    "Program log: Error: insufficient funds",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 241 of 200000 compute units",
+    "Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA failed: custom program error: 0x1"
+  ]
+}

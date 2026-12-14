@@ -1,0 +1,47 @@
+{
+  "sha256": "56074bcdc819a22c654f07d4deb0f9c3f439b13628acaa73e9d8719923f7e42d",
+  "canonicalJson": "{\"acquiredDateUtc\":\"2026-01-18\",\"agentPubkey\":\"55YKYmLquwzWD6nFyzxpFW77jo8z2jF8KR5hkRzVp61i\",\"approveSignature\":\"44GLMiEdU9AormxNZZC115we55zFbNjGD5PefFsUAFueAutcF4dHha72JhdjvnXuW4dS85fmBNPPXVxTot2WzJj1\",\"citations\":{\"acquiredDateUtc\":\"2026-01-18\",\"acquiredPriceUsd\":180.33376382857915,\"coingeckoAttribution\":\"Data by Coingecko API\",\"coingeckoEndpoint\":\"/coins/jito-staked-sol/market_chart/range\",\"jupiterBucketUsd\":2500,\"leg1Router\":\"metis\",\"livePriceUsd\":74.93,\"quotedAtUtc\":\"2026-12-14T19:56:31.000Z\",\"roundTripBps\":2.2209,\"twinPairedLiquidityUsd\":322961.06,\"twinTopPool\":\"8phK65jxmTPEN158xLgSr4oZvssw9SyTErpNZj3g7px4\"},\"costBasisUsd\":4508.3441,\"currentValueUsd\":1873.25,\"disclaimer\":\"Informational only - not tax advice\",\"estimatedTaxSavingUsd\":658.7735,\"fromAsset\":\"JitoSOL\",\"harvestRawAmount\":\"25000000000\",\"lotId\":\"lot-jito-peak\",\"mode\":\"DEVNET_DELEGATED_REHEARSAL\",\"netBenefitUsd\":658.3569,\"ownerPubkey\":\"C7tdkzyddvtVLjhXQbp26qzxqUPH9SN1gvW6tVxifRVV\",\"quantity\":25,\"realizedLossUsd\":2635.0941,\"toAsset\":\"bSOL\",\"totalSwitchCostUsd\":0.4166,\"twinOutRawAmount\":\"24729170597\"}",
+  "payload": {
+    "mode": "DEVNET_DELEGATED_REHEARSAL",
+    "disclaimer": "Informational only - not tax advice",
+    "lotId": "lot-jito-peak",
+    "fromAsset": "JitoSOL",
+    "toAsset": "bSOL",
+    "quantity": 25,
+    "acquiredDateUtc": "2026-01-18",
+    "costBasisUsd": 4508.3441,
+    "currentValueUsd": 1873.25,
+    "realizedLossUsd": 2635.0941,
+    "estimatedTaxSavingUsd": 658.7735,
+    "totalSwitchCostUsd": 0.4166,
+    "netBenefitUsd": 658.3569,
+    "harvestRawAmount": "25000000000",
+    "twinOutRawAmount": "24729170597",
+    "ownerPubkey": "C7tdkzyddvtVLjhXQbp26qzxqUPH9SN1gvW6tVxifRVV",
+    "agentPubkey": "55YKYmLquwzWD6nFyzxpFW77jo8z2jF8KR5hkRzVp61i",
+    "approveSignature": "44GLMiEdU9AormxNZZC115we55zFbNjGD5PefFsUAFueAutcF4dHha72JhdjvnXuW4dS85fmBNPPXVxTot2WzJj1",
+    "citations": {
+      "coingeckoAttribution": "Data by Coingecko API",
+      "coingeckoEndpoint": "/coins/jito-staked-sol/market_chart/range",
+      "acquiredDateUtc": "2026-01-18",
+      "acquiredPriceUsd": 180.33376382857915,
+      "livePriceUsd": 74.93,
+      "twinTopPool": "8phK65jxmTPEN158xLgSr4oZvssw9SyTErpNZj3g7px4",
+      "twinPairedLiquidityUsd": 322961.06,
+      "jupiterBucketUsd": 2500,
+      "roundTripBps": 2.2209,
+      "leg1Router": "metis",
+      "quotedAtUtc": "2026-12-14T19:56:31.000Z"
+    }
+  },
+  "approveSignature": "44GLMiEdU9AormxNZZC115we55zFbNjGD5PefFsUAFueAutcF4dHha72JhdjvnXuW4dS85fmBNPPXVxTot2WzJj1",
+  "harvestSignature": "3xAe65By9agKXrbEh2KDYpyRhhBwPm6DwB9bXv2nKuLjms3mXizCe8Qg5NLYiWHDgDPHwyHHxHwkYK7xmhS9bpgc",
+  "approveExplorerUrl": "https://explorer.solana.com/tx/44GLMiEdU9AormxNZZC115we55zFbNjGD5PefFsUAFueAutcF4dHha72JhdjvnXuW4dS85fmBNPPXVxTot2WzJj1?cluster=devnet",
+  "harvestExplorerUrl": "https://explorer.solana.com/tx/3xAe65By9agKXrbEh2KDYpyRhhBwPm6DwB9bXv2nKuLjms3mXizCe8Qg5NLYiWHDgDPHwyHHxHwkYK7xmhS9bpgc?cluster=devnet",
+  "onchainVerification": {
+    "slot": 533094839,
+    "blockTimeUtc": "2026-12-14T20:00:29.000Z",
+    "memoText": "56074bcdc819a22c654f07d4deb0f9c3f439b13628acaa73e9d8719923f7e42d",
+    "memoMatchesSha256": true
+  }
+}

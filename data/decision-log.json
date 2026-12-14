@@ -1,0 +1,25 @@
+[
+  {
+    "id": "snapshot-1797278165",
+    "type": "SNAPSHOT_REFRESH",
+    "timestampUtc": "2026-12-14T19:56:05.000Z",
+    "keyMode": "PRO",
+    "coingeckoAttribution": "Data by Coingecko API",
+    "summary": "Refreshed live CoinGecko (PRO) + Jupiter Swap v2 snapshot for SOL, JitoSOL, mSOL, bSOL."
+  },
+  {
+    "id": "56074bcdc819a22c654f07d4deb0f9c3f439b13628acaa73e9d8719923f7e42d",
+    "type": "DELEGATED_HARVEST_REHEARSAL",
+    "timestampUtc": "2026-12-14T20:00:29.000Z",
+    "lotId": "lot-jito-peak",
+    "fromAsset": "JitoSOL",
+    "toAsset": "bSOL",
+    "realizedLossUsd": 2635.0941,
+    "estimatedTaxSavingUsd": 658.7735,
+    "netBenefitUsd": 658.3569,
+    "approveSignature": "44GLMiEdU9AormxNZZC115we55zFbNjGD5PefFsUAFueAutcF4dHha72JhdjvnXuW4dS85fmBNPPXVxTot2WzJj1",
+    "harvestSignature": "3xAe65By9agKXrbEh2KDYpyRhhBwPm6DwB9bXv2nKuLjms3mXizCe8Qg5NLYiWHDgDPHwyHHxHwkYK7xmhS9bpgc",
+    "evidenceId": "56074bcdc819a22c654f07d4deb0f9c3f439b13628acaa73e9d8719923f7e42d",
+    "coingeckoAttribution": "Data by Coingecko API"
+  }
+]
