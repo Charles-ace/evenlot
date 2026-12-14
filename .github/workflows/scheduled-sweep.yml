@@ -1,4 +1,4 @@
-name: Autonomous GUSSET LST Tax-Loss Sweep
+name: Autonomous EVENLOT LST Tax-Loss Sweep
 
 on:
   schedule:

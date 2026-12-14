@@ -68,7 +68,7 @@ export default async function ConsolePage() {
           initialCommittedEvidence={committedEvidence}
         />
       </main>
-      <SiteFooter />
+      <SiteFooter pinnedHash={latestEvId || null} />
     </div>
   );
 }

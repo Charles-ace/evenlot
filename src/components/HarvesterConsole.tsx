@@ -16,6 +16,13 @@ import {
 import { SUPPORTED_LSTS, SupportedLst, TAX_DISCLAIMER } from "@/lib/config";
 import { EvaluationSummary, LotInput } from "@/lib/types";
 
+const MINUS = "\u2212";
+
+function fmtSignedUsd(val: number): string {
+  const abs = Math.abs(val).toFixed(2);
+  return val < 0 ? `${MINUS}$${abs}` : `+$${abs}`;
+}
+
 export interface CommittedEvidence {
   sha256: string;
   canonicalJson: string;
@@ -155,15 +162,15 @@ function parseCsvLots(raw: string): { lots: LotInput[]; error: string | null } {
 function verdictStyle(verdict: string): string {
   switch (verdict) {
     case "HARVEST":
-      return "border-blue-200 bg-blue-50 text-[#1D4ED8]";
+      return "border-[#15803d]/25 bg-[#15803d]/10 text-[#15803d]";
     case "SKIP_COST":
-      return "border-amber-200 bg-amber-50 text-amber-800";
+      return "border-[#b45309]/25 bg-[#b45309]/10 text-[#b45309]";
     case "SKIP_COOLDOWN":
-      return "border-purple-200 bg-purple-50 text-purple-800";
+      return "border-[#6d4fd8]/25 bg-[#6d4fd8]/10 text-[#6d4fd8]";
     case "HOLD_GAIN":
-      return "border-emerald-200 bg-emerald-50 text-emerald-800";
+      return "border-[#0f766e]/25 bg-[#0f766e]/10 text-[#0f766e]";
     default:
-      return "border-slate-200 bg-slate-100 text-slate-700";
+      return "border-[#d6d6dc] bg-[#f1f1f3] text-[#5a5a64]";
   }
 }
 
@@ -433,7 +440,7 @@ export function HarvesterConsole({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `gusset-receipt-${activeRun.sha256.slice(0, 12)}.json`;
+    a.download = `evenlot-receipt-${activeRun.sha256.slice(0, 12)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -502,18 +509,24 @@ export function HarvesterConsole({
   return (
     <div className="space-y-6">
       {/* Persistent Top Snapshot Bar */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
-          <span className="inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-          <span className="font-medium text-slate-900">CoinGecko Server Clock:</span>
-          <span className="tabular-nums font-mono">{serverDate}</span>
-          {evaluating && <span className="text-[#1D4ED8]">Updating triage…</span>}
+      <div className="edge glass flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#5a5a64]">
+          <span className="inline-flex h-2 w-2 rounded-full bg-[#15803d]" />
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#1c1c1f]">
+            COINGECKO SERVER CLOCK:
+          </span>
+          <span className="font-mono tabular-nums text-[#1c1c1f]">{serverDate}</span>
+          {evaluating && (
+            <span className="font-mono text-[11px] text-[#1f4fe0]">
+              re-evaluating…
+            </span>
+          )}
         </div>
         <button
           type="button"
           onClick={handleRefreshSnapshot}
           disabled={refreshing}
-          className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#d6d6dc] bg-white px-3.5 py-1.5 text-xs font-medium text-[#1c1c1f] spring-transition hover:border-[#1c1c1f]/40 disabled:opacity-60"
         >
           <RefreshCw
             className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
@@ -527,23 +540,32 @@ export function HarvesterConsole({
         <div
           role="status"
           aria-live="polite"
-          className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-medium text-amber-900"
+          className="flex items-center gap-2 rounded-2xl border border-[#b45309]/30 bg-[#b45309]/10 px-4 py-3 text-xs font-medium text-[#b45309]"
         >
-          <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" strokeWidth={1.5} />
+          <AlertTriangle className="h-4 w-4 shrink-0" strokeWidth={1.5} />
           <span>{banner}</span>
         </div>
       )}
 
       {/* Policy Controls & Portfolio Mode */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+      <section className="edge glass rounded-3xl p-5 sm:p-6">
+        <div className="mb-4 flex items-center justify-between">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#1f4fe0]">
+            POLICY BOUNDARIES
+          </span>
+          <span className="font-mono text-[11px] text-[#7c7c88]">
+            {TAX_DISCLAIMER}
+          </span>
+        </div>
+
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="grid flex-1 gap-5 sm:grid-cols-3">
             <div>
               <div className="flex items-center justify-between text-xs">
-                <label htmlFor="tax-rate" className="font-medium text-slate-700">
+                <label htmlFor="tax-rate" className="font-medium text-[#1c1c1f]">
                   Marginal Tax Rate
                 </label>
-                <span className="font-semibold tabular-nums text-[#1D4ED8]">
+                <span className="font-mono font-semibold tabular-nums text-[#1f4fe0]">
                   {taxRate}%
                 </span>
               </div>
@@ -555,9 +577,9 @@ export function HarvesterConsole({
                 step={1}
                 value={taxRate}
                 onChange={(e) => setTaxRate(Number(e.target.value))}
-                className="mt-2 w-full accent-[#1D4ED8]"
+                className="mt-2 w-full accent-[#1f4fe0]"
               />
-              <div className="mt-1 flex justify-between text-[11px] tabular-nums text-slate-400">
+              <div className="mt-1 flex justify-between font-mono text-[10px] tabular-nums text-[#7c7c88]">
                 <span>5%</span>
                 <span>25%</span>
                 <span>50%</span>
@@ -566,10 +588,10 @@ export function HarvesterConsole({
 
             <div>
               <div className="flex items-center justify-between text-xs">
-                <label htmlFor="min-ratio" className="font-medium text-slate-700">
+                <label htmlFor="min-ratio" className="font-medium text-[#1c1c1f]">
                   Min Benefit / Cost Multiple
                 </label>
-                <span className="font-semibold tabular-nums text-[#1D4ED8]">
+                <span className="font-mono font-semibold tabular-nums text-[#1f4fe0]">
                   {minRatio.toFixed(1)}×
                 </span>
               </div>
@@ -581,9 +603,9 @@ export function HarvesterConsole({
                 step={0.1}
                 value={minRatio}
                 onChange={(e) => setMinRatio(Number(e.target.value))}
-                className="mt-2 w-full accent-[#1D4ED8]"
+                className="mt-2 w-full accent-[#1f4fe0]"
               />
-              <div className="mt-1 flex justify-between text-[11px] tabular-nums text-slate-400">
+              <div className="mt-1 flex justify-between font-mono text-[10px] tabular-nums text-[#7c7c88]">
                 <span>1.0×</span>
                 <span>1.5×</span>
                 <span>5.0×</span>
@@ -592,10 +614,10 @@ export function HarvesterConsole({
 
             <div>
               <div className="flex items-center justify-between text-xs">
-                <label htmlFor="cooldown-days" className="font-medium text-slate-700">
+                <label htmlFor="cooldown-days" className="font-medium text-[#1c1c1f]">
                   Wash-Sale Cooldown
                 </label>
-                <span className="font-semibold tabular-nums text-[#1D4ED8]">
+                <span className="font-mono font-semibold tabular-nums text-[#1f4fe0]">
                   {cooldownDays}d
                 </span>
               </div>
@@ -607,9 +629,9 @@ export function HarvesterConsole({
                 step={1}
                 value={cooldownDays}
                 onChange={(e) => setCooldownDays(Number(e.target.value))}
-                className="mt-2 w-full accent-[#1D4ED8]"
+                className="mt-2 w-full accent-[#1f4fe0]"
               />
-              <div className="mt-1 flex justify-between text-[11px] tabular-nums text-slate-400">
+              <div className="mt-1 flex justify-between font-mono text-[10px] tabular-nums text-[#7c7c88]">
                 <span>0d</span>
                 <span>30d</span>
                 <span>60d</span>
@@ -618,14 +640,14 @@ export function HarvesterConsole({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 lg:pl-4">
-            <div className="inline-flex rounded-full border border-slate-200 bg-slate-100 p-0.5 text-xs">
+            <div className="inline-flex rounded-full border border-[#d6d6dc] bg-[#f1f1f3] p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => setPortfolioMode("default")}
                 className={`rounded-full px-3 py-1 font-medium transition ${
                   portfolioMode === "default"
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-600"
+                    ? "bg-white text-[#1c1c1f] shadow-sm"
+                    : "text-[#5a5a64]"
                 }`}
               >
                 Default 2026 Lots
@@ -635,8 +657,8 @@ export function HarvesterConsole({
                 onClick={() => setPortfolioMode("csv")}
                 className={`rounded-full px-3 py-1 font-medium transition ${
                   portfolioMode === "csv"
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-600"
+                    ? "bg-white text-[#1c1c1f] shadow-sm"
+                    : "text-[#5a5a64]"
                 }`}
               >
                 Paste / Upload CSV
@@ -645,7 +667,7 @@ export function HarvesterConsole({
 
             <a
               href={csvUrl}
-              className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-1.5 text-xs font-medium text-white transition hover:bg-slate-800"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#1c1c1f] px-4 py-1.5 text-xs font-medium text-white spring-transition hover:bg-[#1f4fe0]"
             >
               <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
               Download Form 8949-Ready CSV
@@ -653,20 +675,13 @@ export function HarvesterConsole({
           </div>
         </div>
 
-        <p className="mt-3 text-[11px] text-slate-500">
-          {TAX_DISCLAIMER}. Adjust sliders to see borderline shallow dips (e.g.{" "}
-          <code className="text-slate-700">lot-msol-shallow</code>) flip between{" "}
-          <span className="font-medium">SKIP_COST</span> and{" "}
-          <span className="font-medium">HARVEST</span> in real time.
-        </p>
-
         {portfolioMode === "csv" && (
-          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div className="mt-4 rounded-2xl border border-[#d6d6dc] bg-white/80 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <label htmlFor="csv-textarea" className="text-xs font-medium text-slate-700">
+              <label htmlFor="csv-textarea" className="font-mono text-xs font-medium text-[#1c1c1f]">
                 CSV Lots (<code>asset,acquiredDateUtc,quantity</code>)
               </label>
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#d6d6dc] bg-white px-3 py-1 text-xs font-medium text-[#1c1c1f] hover:border-[#1c1c1f]/40">
                 <Upload className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Upload .csv
                 <input
@@ -682,16 +697,16 @@ export function HarvesterConsole({
               rows={3}
               value={csvInput}
               onChange={(e) => setCsvInput(e.target.value)}
-              className="mt-2 w-full rounded-lg border border-slate-200 bg-white p-2.5 font-mono text-xs text-slate-800"
+              className="mt-2 w-full rounded-xl border border-[#d6d6dc] bg-white p-2.5 font-mono text-xs text-[#1c1c1f]"
             />
             {csvError && (
-              <p className="mt-1.5 text-xs font-medium text-red-600">{csvError}</p>
+              <p className="mt-1.5 text-xs font-medium text-[#c8201a]">{csvError}</p>
             )}
             <div className="mt-2 flex justify-end">
               <button
                 type="button"
                 onClick={handleApplyCsv}
-                className="rounded-full bg-[#1D4ED8] px-4 py-1.5 text-xs font-medium text-white hover:bg-blue-800"
+                className="rounded-full bg-[#1f4fe0] px-4 py-1.5 text-xs font-medium text-white hover:bg-blue-700"
               >
                 Evaluate CSV Lots
               </button>
@@ -701,54 +716,54 @@ export function HarvesterConsole({
       </section>
 
       {/* Summary Instrumentation Strip */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5">
+      <section className="edge glass-tile rounded-3xl p-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 font-medium tabular-nums text-[#1D4ED8]">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+            <span className="rounded-full border border-[#15803d]/25 bg-white/85 px-2.5 py-0.5 font-semibold tabular-nums text-[#15803d]">
               HARVEST: {counts.HARVEST}
             </span>
-            <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 font-medium tabular-nums text-amber-800">
+            <span className="rounded-full border border-[#b45309]/25 bg-white/85 px-2.5 py-0.5 font-semibold tabular-nums text-[#b45309]">
               SKIP_COST: {counts.SKIP_COST}
             </span>
-            <span className="rounded-full border border-purple-200 bg-purple-50 px-2.5 py-0.5 font-medium tabular-nums text-purple-800">
+            <span className="rounded-full border border-[#6d4fd8]/25 bg-white/85 px-2.5 py-0.5 font-semibold tabular-nums text-[#6d4fd8]">
               SKIP_COOLDOWN: {counts.SKIP_COOLDOWN}
             </span>
-            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-medium tabular-nums text-emerald-800">
+            <span className="rounded-full border border-[#0f766e]/25 bg-white/85 px-2.5 py-0.5 font-semibold tabular-nums text-[#0f766e]">
               HOLD_GAIN: {counts.HOLD_GAIN}
             </span>
           </div>
 
-          <div className="flex flex-wrap gap-6 text-xs tabular-nums">
+          <div className="flex flex-wrap gap-6 font-mono text-xs tabular-nums">
             <div>
-              <span className="text-slate-500">Est. Tax Saving: </span>
-              <span className="font-semibold text-slate-950">
+              <span className="text-[#5a5a64]">EST. SAVING: </span>
+              <span className="font-semibold text-[#1c1c1f]">
                 ${totalSaving.toFixed(2)}
               </span>
             </div>
             <div>
-              <span className="text-slate-500">Switch Cost: </span>
-              <span className="font-semibold text-slate-950">
+              <span className="text-[#5a5a64]">SWITCH COST: </span>
+              <span className="font-semibold text-[#1c1c1f]">
                 ${totalCost.toFixed(4)}
               </span>
             </div>
             <div>
-              <span className="text-slate-500">Net Benefit: </span>
-              <span className="font-semibold text-[#1D4ED8]">
+              <span className="text-[#5a5a64]">NET BENEFIT: </span>
+              <span className="font-semibold text-[#1f4fe0]">
                 ${summary.totals.totalNetBenefitUsd.toFixed(2)}
               </span>
             </div>
           </div>
         </div>
 
-        <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+        <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-white/75">
           <div
-            className="h-full rounded-full bg-[#1D4ED8] transition-all"
+            className="h-full rounded-full bg-[#1f4fe0] transition-all"
             style={{ width: totalSaving > 0 ? "100%" : "0%" }}
           />
         </div>
-        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+        <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/75">
           <div
-            className="h-full rounded-full bg-amber-500 transition-all"
+            className="h-full rounded-full bg-[#b45309] transition-all"
             style={{ width: `${costRatioPct}%` }}
           />
         </div>
@@ -757,27 +772,27 @@ export function HarvesterConsole({
       {harvestError && (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800"
+          className="rounded-2xl border border-[#c8201a]/30 bg-[#c8201a]/10 px-4 py-3 text-xs font-medium text-[#c8201a]"
         >
           {harvestError}
         </div>
       )}
 
       {/* Lot Triage Ledger */}
-      <section className="rounded-2xl border border-slate-200 bg-white">
-        <div className="border-b border-slate-200 px-5 py-4">
-          <h2 className="text-sm font-semibold text-slate-950">
-            LST Lot Triage Ledger
+      <section className="edge glass overflow-hidden rounded-3xl">
+        <div className="border-b border-[#d6d6dc] px-5 py-4">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#1f4fe0]">
+            DETERMINISTIC LOT TRIAGE LEDGER
+          </span>
+          <h2 className="mt-0.5 text-sm font-semibold text-[#1c1c1f]">
+            2026 Solana LST Tax Lots
           </h2>
-          <p className="text-xs text-slate-500">
-            Every verdict cites exact CoinGecko 2026 cost-basis prices, paired pool reserves, and Jupiter Swap v2 round-trip bps.
-          </p>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[920px] border-collapse text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-medium uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-[#d6d6dc] bg-[#f1f1f3]/70 font-mono text-[10px] font-semibold uppercase tracking-widest text-[#5a5a64]">
                 <th className="px-4 py-3">Lot / Asset</th>
                 <th className="px-4 py-3">Acquired (UTC)</th>
                 <th className="px-4 py-3 text-right">CG Basis</th>
@@ -788,78 +803,76 @@ export function HarvesterConsole({
                 <th className="px-4 py-3">Verdict &amp; Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
+            <tbody className="divide-y divide-[#d6d6dc]/70 bg-white/60">
               {summary.results.map((lot) => (
-                <tr key={lot.id} className="align-top hover:bg-slate-50/70">
+                <tr key={lot.id} className="align-top transition-colors hover:bg-white">
                   <td className="px-4 py-3.5">
-                    <div className="font-semibold text-slate-950">{lot.asset}</div>
-                    <div className="tabular-nums text-[11px] text-slate-500">
+                    <div className="font-semibold text-[#1c1c1f]">{lot.asset}</div>
+                    <div className="font-mono text-[11px] tabular-nums text-[#7c7c88]">
                       {lot.quantity} · {lot.id}
                     </div>
                   </td>
-                  <td className="px-4 py-3.5 tabular-nums text-slate-700">
+                  <td className="px-4 py-3.5 font-mono tabular-nums text-[#1c1c1f]">
                     {lot.acquiredDateUtc}
                     {lot.acquiredPriceUsd != null && (
-                      <div className="text-[11px] text-slate-400">
+                      <div className="text-[11px] text-[#7c7c88]">
                         @${lot.acquiredPriceUsd.toFixed(2)}
                       </div>
                     )}
                   </td>
-                  <td className="px-4 py-3.5 text-right tabular-nums text-slate-700">
+                  <td className="px-4 py-3.5 text-right font-mono tabular-nums text-[#1c1c1f]">
                     {lot.costBasisUsd != null ? `$${lot.costBasisUsd.toFixed(2)}` : "—"}
                   </td>
-                  <td className="px-4 py-3.5 text-right tabular-nums text-slate-900 font-medium">
+                  <td className="px-4 py-3.5 text-right font-mono tabular-nums font-medium text-[#1c1c1f]">
                     ${lot.currentValueUsd.toFixed(2)}
                   </td>
                   <td
-                    className={`px-4 py-3.5 text-right tabular-nums font-medium ${
+                    className={`px-4 py-3.5 text-right font-mono tabular-nums font-semibold ${
                       (lot.unrealizedPnlUsd ?? 0) < 0
-                        ? "text-rose-700"
-                        : "text-emerald-700"
+                        ? "text-[#c8201a]"
+                        : "text-[#15803d]"
                     }`}
                   >
                     {lot.unrealizedPnlUsd != null
-                      ? `${lot.unrealizedPnlUsd < 0 ? "-" : "+"}$${Math.abs(
-                          lot.unrealizedPnlUsd
-                        ).toFixed(2)}`
+                      ? fmtSignedUsd(lot.unrealizedPnlUsd)
                       : "—"}
                   </td>
-                  <td className="px-4 py-3.5 text-right tabular-nums font-semibold text-slate-950">
+                  <td className="px-4 py-3.5 text-right font-mono tabular-nums font-semibold text-[#1c1c1f]">
                     {lot.estimatedTaxSavingUsd != null
                       ? `$${lot.estimatedTaxSavingUsd.toFixed(2)}`
                       : "—"}
                   </td>
                   <td className="px-4 py-3.5 max-w-[270px]">
                     {lot.toAsset ? (
-                      <div className="text-slate-800">
-                        <span className="font-medium">→ {lot.toAsset}</span>{" "}
-                        <span className="tabular-nums text-[11px] text-slate-500">
+                      <div className="text-[#1c1c1f]">
+                        <span className="font-semibold">→ {lot.toAsset}</span>{" "}
+                        <span className="font-mono text-[11px] tabular-nums text-[#5a5a64]">
                           ({lot.citations?.roundTripBps} bps @ $
                           {lot.citations?.jupiterBucketUsd?.toLocaleString()})
                         </span>
                       </div>
                     ) : (
-                      <span className="text-slate-400">—</span>
+                      <span className="text-[#7c7c88]">—</span>
                     )}
                     {lot.skippedTwins.length > 0 && (
                       <div className="mt-1 flex flex-wrap gap-1">
                         {lot.skippedTwins.map((st) => (
                           <span
                             key={`${lot.id}-${st.asset}`}
-                            className="inline-flex rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-[10px] text-slate-600"
+                            className="inline-flex rounded-full border border-[#d6d6dc] bg-[#f1f1f3] px-2 py-0.5 font-mono text-[10px] text-[#5a5a64]"
                           >
                             {st.asset} skipped: {st.reason}
                           </span>
                         ))}
                       </div>
                     )}
-                    <p className="mt-1 text-[11px] leading-snug text-slate-500">
+                    <p className="mt-1 text-[11px] leading-snug text-[#5a5a64]">
                       {lot.reason}
                     </p>
                   </td>
                   <td className="px-4 py-3.5 whitespace-nowrap">
                     <span
-                      className={`inline-flex rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${verdictStyle(
+                      className={`inline-flex rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold ${verdictStyle(
                         lot.verdict
                       )}`}
                     >
@@ -871,7 +884,7 @@ export function HarvesterConsole({
                           type="button"
                           onClick={() => handleExecuteHarvest(lot.id)}
                           disabled={executingLotId !== null}
-                          className="inline-flex items-center gap-1 rounded-full bg-[#1D4ED8] px-3 py-1 text-[11px] font-medium text-white transition hover:bg-blue-800 disabled:opacity-60"
+                          className="inline-flex items-center gap-1 rounded-full bg-[#1f4fe0] px-3 py-1 text-[11px] font-medium text-white spring-transition hover:bg-blue-700 disabled:opacity-60"
                         >
                           <Play className="h-3 w-3" strokeWidth={1.5} />
                           {executingLotId === lot.id
@@ -890,29 +903,34 @@ export function HarvesterConsole({
 
       {/* Live Execution & Browser Hash Verification Card + Security Proof */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        <section className="edge glass rounded-3xl p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-slate-950">
-              Delegated Harvest Execution &amp; Browser Hash Verification
-            </h2>
-            <span className="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-medium text-[#1D4ED8]">
+            <div>
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#1f4fe0]">
+                DELEGATED SETTLEMENT &amp; MEMO AUDIT
+              </span>
+              <h2 className="mt-0.5 text-sm font-semibold text-[#1c1c1f]">
+                Browser Hash Verification
+              </h2>
+            </div>
+            <span className="rounded-full border border-[#1f4fe0]/25 bg-[#eaf0fd] px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#1f4fe0]">
               Devnet rehearsal · Test tokens (MOCKED)
             </span>
           </div>
 
           {activeRun ? (
             <div className="mt-4 space-y-3 text-xs">
-              <div className="grid gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-[11px]">
+              <div className="grid gap-2 rounded-2xl border border-[#d6d6dc] bg-white/80 p-3 font-mono text-[11px]">
                 <div className="truncate">
-                  <span className="text-slate-500">owner: </span>
+                  <span className="text-[#7c7c88]">owner: </span>
                   {activeRun.ownerPubkey}
                 </div>
                 <div className="truncate">
-                  <span className="text-slate-500">agent delegate: </span>
+                  <span className="text-[#7c7c88]">agent delegate: </span>
                   {activeRun.agentPubkey}
                 </div>
                 <div>
-                  <span className="text-slate-500">rotation: </span>
+                  <span className="text-[#7c7c88]">rotation: </span>
                   {activeRun.fromAsset} → {activeRun.toAsset} ({activeRun.source})
                 </div>
               </div>
@@ -922,7 +940,7 @@ export function HarvesterConsole({
                   href={activeRun.approveExplorerUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1 rounded-full border border-[#d6d6dc] bg-white px-3 py-1.5 text-xs font-medium text-[#1c1c1f] hover:border-[#1c1c1f]/40"
                 >
                   Tx A (ApproveChecked)
                   <ExternalLink className="h-3 w-3" strokeWidth={1.5} />
@@ -931,7 +949,7 @@ export function HarvesterConsole({
                   href={activeRun.harvestExplorerUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1 rounded-full border border-[#d6d6dc] bg-white px-3 py-1.5 text-xs font-medium text-[#1c1c1f] hover:border-[#1c1c1f]/40"
                 >
                   Tx B (Delegated Transfer + Memo)
                   <ExternalLink className="h-3 w-3" strokeWidth={1.5} />
@@ -943,7 +961,7 @@ export function HarvesterConsole({
                   type="button"
                   onClick={() => handleVerifyHashInBrowser()}
                   disabled={verifyingHash}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#1D4ED8] px-4 py-1.5 text-xs font-medium text-white hover:bg-blue-800 disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#1f4fe0] px-4 py-1.5 text-xs font-medium text-white hover:bg-blue-700 disabled:opacity-60"
                 >
                   <FileCheck2 className="h-3.5 w-3.5" strokeWidth={1.5} />
                   {verifyingHash ? "Verifying…" : "Verify Hash in Browser"}
@@ -951,7 +969,7 @@ export function HarvesterConsole({
                 <button
                   type="button"
                   onClick={handleDownloadReceiptJson}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#d6d6dc] bg-white px-4 py-1.5 text-xs font-medium text-[#1c1c1f] hover:border-[#1c1c1f]/40"
                 >
                   <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
                   Download Receipt JSON
@@ -961,10 +979,10 @@ export function HarvesterConsole({
               {hashVerifyResult && (
                 <div
                   aria-live="polite"
-                  className={`rounded-xl border p-3 font-mono text-[11px] ${
+                  className={`rounded-2xl border p-3 font-mono text-[11px] ${
                     hashVerifyResult.match
-                      ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-                      : "border-rose-200 bg-rose-50 text-rose-900"
+                      ? "border-[#0f766e]/30 bg-[#0f766e]/10 text-[#0f766e]"
+                      : "border-[#c8201a]/30 bg-[#c8201a]/10 text-[#c8201a]"
                   }`}
                 >
                   <div className="flex items-center gap-1.5 font-sans text-xs font-semibold">
@@ -984,51 +1002,55 @@ export function HarvesterConsole({
               )}
             </div>
           ) : (
-            <p className="mt-4 text-xs text-slate-500">
+            <p className="mt-4 text-xs text-[#5a5a64]">
               Click &ldquo;Run Delegated Harvest (Devnet)&rdquo; on any HARVEST row to execute an on-chain rehearsal.
             </p>
           )}
         </section>
 
         {/* Negative Allowance-Cap Security Proof */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        <section className="edge glass rounded-3xl p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-slate-950">
-              On-Chain Allowance-Cap Security Proof
-            </h2>
-            <ShieldAlert className="h-4 w-4 text-[#1D4ED8]" strokeWidth={1.5} />
+            <div>
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#c8201a]">
+                NEGATIVE SECURITY PROOF
+              </span>
+              <h2 className="mt-0.5 text-sm font-semibold text-[#1c1c1f]">
+                On-Chain Allowance-Cap Revert
+              </h2>
+            </div>
+            <ShieldAlert className="h-4 w-4 text-[#c8201a]" strokeWidth={1.5} />
           </div>
 
           {initialSecurityProof ? (
             <div className="mt-4 space-y-3 text-xs">
-              <div className="grid grid-cols-3 gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 tabular-nums">
+              <div className="grid grid-cols-3 gap-2 rounded-2xl border border-[#d6d6dc] bg-white/80 p-3 font-mono tabular-nums">
                 <div>
-                  <div className="text-[11px] text-slate-500">Funded Balance</div>
-                  <div className="font-semibold text-slate-900">
-                    {(Number(initialSecurityProof.fundedBalanceRaw) / 1e9).toFixed(9)}{" "}
-                    dev-JitoSOL
+                  <div className="text-[10px] text-[#7c7c88]">FUNDED</div>
+                  <div className="font-semibold text-[#1c1c1f]">
+                    {(Number(initialSecurityProof.fundedBalanceRaw) / 1e9).toFixed(9)}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[11px] text-slate-500">Approved Cap</div>
-                  <div className="font-semibold text-slate-900">
+                  <div className="text-[10px] text-[#7c7c88]">APPROVED CAP</div>
+                  <div className="font-semibold text-[#1c1c1f]">
                     {(Number(initialSecurityProof.approvedCapRaw) / 1e9).toFixed(9)}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[11px] text-slate-500">Agent Attempted</div>
-                  <div className="font-semibold text-rose-700">
+                  <div className="text-[10px] text-[#7c7c88]">ATTEMPTED</div>
+                  <div className="font-semibold text-[#c8201a]">
                     {(Number(initialSecurityProof.attemptedAmountRaw) / 1e9).toFixed(9)}
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 font-mono text-[11px] text-rose-900">
+              <div className="rounded-xl border border-[#c8201a]/25 bg-[#c8201a]/5 px-3 py-2 font-mono text-[11px] text-[#c8201a]">
                 REJECTED (SPL Token 0x1: insufficient funds) — delegate cannot spend 1 raw
                 unit above approved cap even when the owner ATA holds the tokens.
               </div>
 
-              <pre className="overflow-x-auto rounded-xl bg-slate-950 p-3 font-mono text-[11px] text-slate-200">
+              <pre className="overflow-x-auto rounded-2xl bg-[#1c1c1f] p-3 font-mono text-[11px] text-slate-200">
                 {initialSecurityProof.logs.join("\n")}
               </pre>
 
@@ -1036,14 +1058,14 @@ export function HarvesterConsole({
                 href={initialSecurityProof.setupExplorerUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#1D4ED8] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#1f4fe0] hover:underline"
               >
                 Inspect setup ApproveChecked tx on Solana Explorer
                 <ExternalLink className="h-3 w-3" strokeWidth={1.5} />
               </a>
             </div>
           ) : (
-            <p className="mt-4 text-xs text-slate-500">
+            <p className="mt-4 text-xs text-[#5a5a64]">
               No security proof artifact found.
             </p>
           )}
@@ -1052,13 +1074,13 @@ export function HarvesterConsole({
 
       {/* Autonomous Decision Log & MCP Tool Panel */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
-          <h2 className="text-sm font-semibold text-slate-950">
+        <section className="edge glass rounded-3xl p-5 sm:p-6">
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#1f4fe0]">
+            CHRONOLOGICAL AUDIT TRAIL
+          </span>
+          <h2 className="mt-0.5 text-sm font-semibold text-[#1c1c1f]">
             Autonomous Decision Log
           </h2>
-          <p className="text-xs text-slate-500">
-            Chronological log of snapshot refreshes, 6h autonomous sweeps, and Devnet rehearsals.
-          </p>
 
           <div className="mt-4 space-y-2.5">
             {initialDecisionLog
@@ -1067,18 +1089,18 @@ export function HarvesterConsole({
               .map((entry) => (
                 <div
                   key={entry.id}
-                  className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-2 rounded-2xl border border-[#d6d6dc] bg-white/80 p-3 text-xs sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-semibold text-slate-800">
+                      <span className="rounded-full border border-[#d6d6dc] bg-[#f1f1f3] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#1c1c1f]">
                         {entry.type}
                       </span>
-                      <span className="tabular-nums text-[11px] text-slate-500">
+                      <span className="font-mono tabular-nums text-[11px] text-[#7c7c88]">
                         {entry.timestampUtc}
                       </span>
                     </div>
-                    <p className="mt-1 truncate text-slate-700">
+                    <p className="mt-1 truncate text-[#5a5a64]">
                       {entry.summary ||
                         (entry.fromAsset
                           ? `${entry.fromAsset} → ${entry.toAsset} · Est. Saving $${entry.estimatedTaxSavingUsd?.toFixed(
@@ -1091,7 +1113,7 @@ export function HarvesterConsole({
                     <button
                       type="button"
                       onClick={() => handleVerifyCommittedFromLog(entry.evidenceId!)}
-                      className="shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-medium text-[#1D4ED8] hover:bg-blue-50"
+                      className="shrink-0 rounded-full border border-[#1f4fe0]/30 bg-[#eaf0fd] px-3 py-1 text-[11px] font-medium text-[#1f4fe0] hover:bg-[#1f4fe0] hover:text-white"
                     >
                       Verify Hash
                     </button>
@@ -1101,18 +1123,20 @@ export function HarvesterConsole({
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        <section className="edge glass rounded-3xl p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-slate-950">
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-[#1f4fe0]">
+                JSON-RPC 2.0 INTERFACE
+              </span>
+              <h2 className="mt-0.5 text-sm font-semibold text-[#1c1c1f]">
                 MCP Endpoint (<code className="text-xs">/api/mcp</code>)
               </h2>
-              <p className="text-xs text-slate-500">
-                JSON-RPC 2.0 read-only tools:{" "}
-                <code>evaluate_lst_harvest</code>, <code>get_harvest_log</code>
+              <p className="text-xs text-[#5a5a64]">
+                Tools: <code>evaluate_lst_harvest</code>, <code>get_harvest_log</code>
               </p>
             </div>
-            <Cpu className="h-4 w-4 text-[#1D4ED8]" strokeWidth={1.5} />
+            <Cpu className="h-4 w-4 text-[#1f4fe0]" strokeWidth={1.5} />
           </div>
 
           <div className="mt-4">
@@ -1120,7 +1144,7 @@ export function HarvesterConsole({
               type="button"
               onClick={handleTestMcp}
               disabled={mcpLoading}
-              className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-1.5 text-xs font-medium text-white hover:bg-slate-800 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#1c1c1f] px-4 py-1.5 text-xs font-medium text-white hover:bg-[#1f4fe0] disabled:opacity-60"
             >
               <Play className="h-3 w-3" strokeWidth={1.5} />
               {mcpLoading ? "Calling /api/mcp…" : "Test evaluate_lst_harvest via MCP"}
@@ -1130,7 +1154,7 @@ export function HarvesterConsole({
           {mcpResult && (
             <pre
               aria-live="polite"
-              className="mt-3 max-h-56 overflow-auto rounded-xl bg-slate-950 p-3 font-mono text-[11px] text-slate-200"
+              className="mt-3 max-h-56 overflow-auto rounded-2xl bg-[#1c1c1f] p-3 font-mono text-[11px] text-slate-200"
             >
               {mcpResult}
             </pre>

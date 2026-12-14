@@ -33,7 +33,7 @@ export async function GET(req: NextRequest) {
     status: 200,
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": 'attachment; filename="gusset-form8949-rehearsal.csv"',
+      "Content-Disposition": 'attachment; filename="evenlot-form8949-rehearsal.csv"',
     },
   });
 }

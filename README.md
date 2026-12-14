@@ -1,4 +1,4 @@
-# GUSSET — LST-Only Automated Tax-Loss Harvesting Agent on Solana
+# EVENLOT — LST-Only Automated Tax-Loss Harvesting Agent on Solana
 
 > Harvest Solana staking losses before Dec 31 — stay 100% invested in staked SOL (`SOL`, `JitoSOL`, `mSOL`, `bSOL`).
 
@@ -45,14 +45,14 @@ Open `http://127.0.0.1:3201` (Overview) or `http://127.0.0.1:3201/app` (Agent Co
 
 ## How Coingecko API is used
 
-GUSSET grounds every lot valuation, historical cost basis, and twin pool safety check in four CoinGecko endpoints:
+EVENLOT grounds every lot valuation, historical cost basis, and twin pool safety check in four CoinGecko endpoints:
 
 1. **`GET /ping`:** Anchors canonical `serverUtcIso` from CoinGecko's HTTP `Date` response header (avoiding local clock skew).
 2. **`GET /coins/{id}`:** Fetches live USD spot prices, 24h/30d/1y changes, and canonical `platforms.solana` mint addresses for `solana`, `jito-staked-sol`, `msol`, and `blazestake-staked-sol`.
 3. **`GET /coins/{id}/market_chart/range`:** Resolves 2026 daily USD cost-basis history (enforcing the 365-day window cap via `UNSUPPORTED_PRE_365D`).
 4. **`GET /onchain/networks/solana/tokens/multi/{mints}?include=top_pools&include_composition=true`:** Parses two-sided paired DEX liquidity (`base_token_liquidity_usd + quote_token_liquidity_usd`) across Orca and Raydium pools, flagging omitted mints (`SKIP_THIN_POOL`).
 
-When `SNAPSHOT_ONLY=true` or no API key is configured, GUSSET falls back cleanly to the committed `data/snapshots/latest.json` with an explicit `"Showing a snapshot from <serverDate>. Live data unavailable."` banner.
+When `SNAPSHOT_ONLY=true` or no API key is configured, EVENLOT falls back cleanly to the committed `data/snapshots/latest.json` with an explicit `"Showing a snapshot from <serverDate>. Live data unavailable."` banner.
 
 Data by [Coingecko API](https://www.coingecko.com/en/api).
 
@@ -60,7 +60,7 @@ Data by [Coingecko API](https://www.coingecko.com/en/api).
 
 ## How Solana is used
 
-1. **Scoped `SPL ApproveChecked` Delegation (`Tx A`):** An ephemeral holder wallet receives test `dev-LST` tokens and grants an exact `ApproveChecked` allowance (`harvestRawAmount` only) to the GUSSET agent delegate keypair—never surrendering custody of the underlying wallet.
+1. **Scoped `SPL ApproveChecked` Delegation (`Tx A`):** An ephemeral holder wallet receives test `dev-LST` tokens and grants an exact `ApproveChecked` allowance (`harvestRawAmount` only) to the EVENLOT agent delegate keypair—never surrendering custody of the underlying wallet.
 2. **Autonomous Delegated Harvest + `SPL Memo` (`Tx B`):** Signed by `[sponsor, agentDelegate]` (without the owner keypair), the agent transfers the approved `harvestRawAmount`, delivers the twin `dev-LST` (`twinOutRawAmount`), and writes an immutable 64-char SHA-256 hex digest of the canonical JSON evidence receipt via `MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr`.
 3. **Negative Allowance-Cap Revert Proof (`scripts/test_delegate_cap.mjs`):** Funds a test ATA with `approvedCap + 1` raw units, approves `approvedCap`, and simulates an attempted `approvedCap + 1` transfer by the agent delegate—proving on-chain SPL Token `custom program error: 0x1` (`insufficient funds`) enforcement.
 

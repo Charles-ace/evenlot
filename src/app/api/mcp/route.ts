@@ -25,7 +25,7 @@ const TOOLS = [
   },
   {
     name: "get_harvest_log",
-    description: "Read the committed GUSSET autonomous harvest & snapshot decision log.",
+    description: "Read the committed EVENLOT autonomous harvest & snapshot decision log.",
     inputSchema: { type: "object", properties: {} },
   },
 ];

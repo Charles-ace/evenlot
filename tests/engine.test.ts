@@ -15,7 +15,7 @@ function loadCooldowns(): CooldownEntry[] {
   return JSON.parse(fs.readFileSync(p, "utf8")) as CooldownEntry[];
 }
 
-describe("GUSSET deterministic tax-loss harvesting engine", () => {
+describe("EVENLOT deterministic tax-loss harvesting engine", () => {
   it("evaluates default preset lots into HARVEST, SKIP_COOLDOWN, HOLD_GAIN, and SKIP_COST on real snapshot", () => {
     const snapshot = readCommittedSnapshot();
     const cooldowns = loadCooldowns();

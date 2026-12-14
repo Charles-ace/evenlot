@@ -1,7 +1,7 @@
-# GUSSET Demo Script (<= 2m 50s)
+# EVENLOT Demo Script (<= 2m 50s)
 
 - **0:00 — Hook (17 days before Dec 31):**
-  "It is mid-December—17 days before the tax year closes. Solana LST holders sitting on 2026 drawdowns miss tax-loss harvests because tracking basis, pool depth, and 30-day wash windows across wallets is painful. GUSSET automates this end-to-end on Solana while keeping you 100% invested in staked SOL."
+  "It is mid-December—17 days before the tax year closes. Solana LST holders sitting on 2026 drawdowns miss tax-loss harvests because tracking basis, pool depth, and 30-day wash windows across wallets is painful. EVENLOT automates this end-to-end on Solana while keeping you 100% invested in staked SOL."
 - **0:25 — Live CoinGecko 2026 Drawdown, Paired Pools & Jupiter v2:**
   Show `/` landing metrics: live CoinGecko 2026 `JitoSOL` drawdown from peak (`-58.45%`), two-sided paired DEX liquidity on Orca/Raydium, and live Jupiter Swap v2 round-trip bps across discrete buckets (`$500`–`$20,000`).
 - **0:55 — Interactive Policy Flip & Cooldown Guard (`/app`):**

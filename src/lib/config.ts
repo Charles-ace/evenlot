@@ -1,4 +1,4 @@
-export const APP_NAME = "GUSSET";
+export const APP_NAME = "EVENLOT";
 export const APP_TAGLINE = "LST-Only Automated Tax-Loss Harvesting Agent on Solana";
 export const SUPPORTED_LSTS = ["JitoSOL", "mSOL", "bSOL"] as const;
 export type SupportedLst = (typeof SUPPORTED_LSTS)[number];
