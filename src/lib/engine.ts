@@ -208,6 +208,7 @@ function evaluateSingleLot(
       harvestRawAmount: null,
       twinOutRawAmount: null,
       cooldownUntilUtc: null,
+      skippedTwins: [],
       reason: `Acquired date ${lot.acquiredDateUtc} is >365 days before ${serverUtcIso.slice(
         0,
         10
@@ -249,6 +250,7 @@ function evaluateSingleLot(
         harvestRawAmount: null,
         twinOutRawAmount: null,
         cooldownUntilUtc: null,
+        skippedTwins: [],
         reason: `No CoinGecko daily price bar found for ${lot.asset} on ${lot.acquiredDateUtc}.`,
         citations: null,
       };
@@ -282,6 +284,7 @@ function evaluateSingleLot(
       harvestRawAmount: null,
       twinOutRawAmount: null,
       cooldownUntilUtc: null,
+      skippedTwins: [],
       reason: `Current value $${currentValueUsd.toFixed(
         2
       )} exceeds max quoted Jupiter Swap v2 bucket ($20,000); no silent interpolation.`,
@@ -312,6 +315,7 @@ function evaluateSingleLot(
       harvestRawAmount: null,
       twinOutRawAmount: null,
       cooldownUntilUtc: null,
+      skippedTwins: [],
       reason: `Lot is at an unrealized gain (+$${unrealizedPnlUsd.toFixed(
         2
       )}) from ${lot.acquiredDateUtc} ($${acquiredPriceUsd.toFixed(
@@ -326,11 +330,20 @@ function evaluateSingleLot(
     (realizedLossUsd * (marginalTaxRatePct / 100)).toFixed(4)
   );
 
-  // Check wash cooldown on source asset first
+  // Check wash cooldown on source asset and candidate twins
+  const skippedTwins: Array<{ asset: string; reason: string }> = [];
   const candidates = SUPPORTED_LSTS.filter((s) => s !== lot.asset);
-  const nonCooldownTwins = candidates.filter(
-    (twin) => !isWithinCooldown(twin, activeCooldowns, serverUtcMs, washCooldownDays)
-  );
+  const nonCooldownTwins: SupportedLst[] = [];
+  for (const twin of candidates) {
+    if (isWithinCooldown(twin, activeCooldowns, serverUtcMs, washCooldownDays)) {
+      skippedTwins.push({
+        asset: twin,
+        reason: `${washCooldownDays}d wash-sale cooldown active`,
+      });
+    } else {
+      nonCooldownTwins.push(twin);
+    }
+  }
 
   if (
     isWithinCooldown(lot.asset, activeCooldowns, serverUtcMs, washCooldownDays) ||
@@ -358,6 +371,7 @@ function evaluateSingleLot(
       harvestRawAmount: null,
       twinOutRawAmount: null,
       cooldownUntilUtc: null,
+      skippedTwins,
       reason: `${lot.asset} or all candidate twins are inside the ${washCooldownDays}-day wash-sale cooldown window relative to ${serverUtcIso.slice(
         0,
         10
@@ -367,15 +381,23 @@ function evaluateSingleLot(
   }
 
   // Check CoinGecko paired pool depth
-  const deepTwins = nonCooldownTwins.filter((twin) => {
+  const deepTwins: SupportedLst[] = [];
+  for (const twin of nonCooldownTwins) {
     const p = snapshot.pools[twin];
-    return (
-      p &&
-      !p.omitted &&
-      Boolean(p.topPoolAddress) &&
-      p.pairedLiquidityUsd >= currentValueUsd * minPoolDepthMultiple
-    );
-  });
+    if (!p || p.omitted || !p.topPoolAddress) {
+      skippedTwins.push({
+        asset: twin,
+        reason: "omitted or missing CoinGecko top pool",
+      });
+    } else if (p.pairedLiquidityUsd < currentValueUsd * minPoolDepthMultiple) {
+      skippedTwins.push({
+        asset: twin,
+        reason: `thin pool ($${p.pairedLiquidityUsd.toLocaleString()} < ${minPoolDepthMultiple}x lot)`,
+      });
+    } else {
+      deepTwins.push(twin);
+    }
+  }
 
   if (deepTwins.length === 0) {
     return {
@@ -400,6 +422,7 @@ function evaluateSingleLot(
       harvestRawAmount: null,
       twinOutRawAmount: null,
       cooldownUntilUtc: null,
+      skippedTwins,
       reason: `All non-cooled-down twin LSTs failed the CoinGecko paired pool depth floor (${minPoolDepthMultiple}x lot value = $${(
         currentValueUsd * minPoolDepthMultiple
       ).toFixed(2)}).`,
@@ -422,6 +445,11 @@ function evaluateSingleLot(
     );
     if (isValidQuote(q)) {
       routedTwins.push({ twin, quote: q });
+    } else {
+      skippedTwins.push({
+        asset: twin,
+        reason: `no valid Jupiter Swap v2 route at $${bucketUsd} bucket`,
+      });
     }
   }
 
@@ -448,6 +476,7 @@ function evaluateSingleLot(
       harvestRawAmount: null,
       twinOutRawAmount: null,
       cooldownUntilUtc: null,
+      skippedTwins,
       reason: `No valid Jupiter Swap v2 round-trip route found at the $${bucketUsd} bucket for ${lot.asset}.`,
       citations: null,
     };
@@ -506,6 +535,7 @@ function evaluateSingleLot(
       harvestRawAmount: null,
       twinOutRawAmount: null,
       cooldownUntilUtc: null,
+      skippedTwins,
       reason: `Estimated tax saving ($${estimatedTaxSavingUsd.toFixed(
         4
       )}) does not exceed ${minBenefitToCostRatio}x switch cost ($${(
@@ -544,6 +574,7 @@ function evaluateSingleLot(
     harvestRawAmount: harvestRawBig.toString(),
     twinOutRawAmount: twinOutRawBig.toString(),
     cooldownUntilUtc,
+    skippedTwins,
     reason: `Harvest $${realizedLossUsd.toFixed(2)} loss (${lot.acquiredDateUtc} $${acquiredPriceUsd.toFixed(
       2
     )} -> live $${livePriceUsd.toFixed(2)}) into ${best.twin} (paired pool $${pool.pairedLiquidityUsd.toLocaleString()} on ${pool.dex}); Jupiter $${bucketUsd} round-trip ${rtb} bps yields $${estimatedTaxSavingUsd.toFixed(

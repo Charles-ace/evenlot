@@ -14,13 +14,24 @@ function readCooldowns(): CooldownEntry[] {
 
 export async function POST(req: NextRequest) {
   try {
-    const body = (await req.json().catch(() => ({}))) as {
+    const rawText = await req.text();
+    let body: {
       lots?: LotInput[];
       marginalTaxRatePct?: number;
       minBenefitToCostRatio?: number;
       washCooldownDays?: number;
       minPoolDepthMultiple?: number;
-    };
+    } = {};
+    if (rawText.trim()) {
+      try {
+        body = JSON.parse(rawText);
+      } catch {
+        return NextResponse.json(
+          { error: "Malformed JSON body." },
+          { status: 400 }
+        );
+      }
+    }
 
     const { snapshot, mode, liveUnavailable, banner } = await getActiveSnapshot({
       refresh: false,

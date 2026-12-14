@@ -135,6 +135,7 @@ export interface EvaluatedLot {
   harvestRawAmount: string | null;
   twinOutRawAmount: string | null;
   cooldownUntilUtc: string | null;
+  skippedTwins: Array<{ asset: string; reason: string }>;
   reason: string;
   citations: HarvestCitations | null;
 }

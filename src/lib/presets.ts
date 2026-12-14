@@ -21,6 +21,8 @@ export function buildDefaultPresetLots(snapshot: SnapshotData): LotInput[] {
   const bsolMaxDate = snapshot.history.bSOL.max2026?.dateUtc || "2026-01-14";
   const jitoMinDate = snapshot.history.JitoSOL.min2026?.dateUtc || "2026-06-26";
 
+  const msolShallowQty = Math.max(100, Math.round(16192 / msolLive));
+
   return [
     {
       id: "lot-jito-peak",
@@ -38,7 +40,7 @@ export function buildDefaultPresetLots(snapshot: SnapshotData): LotInput[] {
       id: "lot-msol-shallow",
       asset: "mSOL",
       acquiredDateUtc: msolShallow,
-      quantity: 0.02,
+      quantity: msolShallowQty,
     },
     {
       id: "lot-bsol-cooldown",

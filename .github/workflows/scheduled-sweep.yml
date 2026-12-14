@@ -1,0 +1,49 @@
+name: Autonomous GUSSET LST Tax-Loss Sweep
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  autonomous-sweep:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run autonomous CoinGecko + Jupiter + Devnet sweep
+        env:
+          COINGECKO_BASE_URL: ${{ secrets.COINGECKO_BASE_URL }}
+          COINGECKO_KEY_HEADER: ${{ secrets.COINGECKO_KEY_HEADER }}
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          SOLANA_DEVNET_RPC_URL: ${{ secrets.SOLANA_DEVNET_RPC_URL }}
+          SPONSOR_WALLET_SECRET: ${{ secrets.SPONSOR_WALLET_SECRET }}
+          JUPITER_API_KEY: ${{ secrets.JUPITER_API_KEY }}
+          EXECUTE_DEVNET_SWEEP: "true"
+        run: node scripts/scheduled_sweep.mjs
+
+      - name: Commit and push updated data artifacts if changed
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/
+            git commit -m "chore: autonomous 6h LST tax-loss sweep"
+            git pull --rebase origin main
+            git push origin main
+          else
+            echo "No data/ changes to commit."
+          fi

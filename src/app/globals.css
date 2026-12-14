@@ -1,1 +1,31 @@
 @import "tailwindcss";
+
+:root {
+  --gusset-bg: #f8fafc;
+  --gusset-surface: #ffffff;
+  --gusset-ink: #0f172a;
+  --gusset-muted: #475569;
+  --gusset-border: #e2e8f0;
+  --gusset-cobalt: #1d4ed8;
+  --gusset-cobalt-soft: #eff6ff;
+}
+
+html,
+body {
+  background-color: var(--gusset-bg);
+  color: var(--gusset-ink);
+  overflow-x: clip;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -29,10 +29,26 @@ describe("GUSSET deterministic tax-loss harvesting engine", () => {
 
     const byId = Object.fromEntries(summary.results.map((r) => [r.id, r]));
     expect(byId["lot-jito-peak"].verdict).toBe("HARVEST");
+    expect(
+      byId["lot-jito-peak"].skippedTwins.some(
+        (t) => t.asset === "bSOL" && t.reason.toLowerCase().includes("cooldown")
+      )
+    ).toBe(true);
     expect(byId["lot-jito-mid"].verdict).toBe("HARVEST");
     expect(byId["lot-msol-shallow"].verdict).toBe("SKIP_COST");
+    expect(byId["lot-msol-shallow"].currentValueUsd).toBeGreaterThanOrEqual(1000);
     expect(byId["lot-bsol-cooldown"].verdict).toBe("SKIP_COOLDOWN");
     expect(byId["lot-jito-low"].verdict).toBe("HOLD_GAIN");
+
+    // Flipping minBenefitToCostRatio from 1.5 to 1.0 flips lot-msol-shallow from SKIP_COST -> HARVEST
+    const flipped = evaluateHarvestPlan({
+      lots,
+      minBenefitToCostRatio: 1.0,
+      activeCooldowns: cooldowns,
+      snapshot,
+    });
+    const flippedShallow = flipped.results.find((r) => r.id === "lot-msol-shallow");
+    expect(flippedShallow?.verdict).toBe("HARVEST");
   });
 
   it("blocks a shallow losing lot via SKIP_COST when swap cost outweighs tax saving", () => {
