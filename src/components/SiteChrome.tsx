@@ -12,9 +12,7 @@ interface SiteHeaderProps {
 }
 
 const NAV_LINKS = [
-  { href: "/platform", label: "Platform" },
-  { href: "/solutions", label: "Solutions" },
-  { href: "/compliance", label: "Compliance" },
+  { href: "/", label: "Overview" },
   { href: "/proofs", label: "Proofs" },
   { href: "/app", label: "Console" },
 ];
@@ -48,7 +46,7 @@ export function SiteHeader({ darkHero = false }: SiteHeaderProps) {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-6 md:flex"
+          className="hidden items-center gap-7 md:flex"
         >
           {NAV_LINKS.map((item) => {
             const active = pathname === item.href;
@@ -148,7 +146,7 @@ export function SiteHeader({ darkHero = false }: SiteHeaderProps) {
                 </Link>
               );
             })}
-            <div className="mt-2 pt-2 border-t border-current/10 font-mono text-[10px] text-[#8c9bb5]">
+            <div className="mt-2 border-t border-current/10 pt-2 font-mono text-[10px] text-[#8c9bb5]">
               Devnet rehearsal · Test tokens (MOCKED)
             </div>
           </div>
@@ -165,13 +163,14 @@ interface SiteFooterProps {
 export function SiteFooter({ pinnedHash }: SiteFooterProps) {
   return (
     <footer className="bg-[#07090f] text-white">
-      <div className="mx-auto max-w-[1200px] px-5 pt-16 pb-10 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 pb-10 md:flex-row md:items-end">
+      <div className="mx-auto max-w-[1200px] px-5 pt-14 pb-10 sm:px-8">
+        <div className="flex flex-col justify-between gap-6 pb-8 md:flex-row md:items-end">
           <div className="max-w-md space-y-3">
             <BrandMark tone="dark" />
             <p className="text-[14px] leading-relaxed text-[#8c9bb5]">
-              Autonomous tax-loss harvesting and Form 8949-ready accounting
-              infrastructure for Solana liquid staking tokens.
+              Deterministic LST-to-LST tax-loss harvesting on Solana with
+              CoinGecko market data, Jupiter v2 quotes, and scoped SPL
+              ApproveChecked delegation.
             </p>
           </div>
           {pinnedHash && (
@@ -182,15 +181,15 @@ export function SiteFooter({ pinnedHash }: SiteFooterProps) {
           )}
         </div>
 
-        <div className="grid grid-cols-2 gap-8 border-t border-white/12 py-12 sm:grid-cols-3 md:grid-cols-5">
+        <div className="grid grid-cols-1 gap-8 border-t border-white/12 py-10 sm:grid-cols-3">
           <div className="space-y-3">
             <p className="font-mono text-[11px] font-semibold tracking-[0.08em] text-[#8c9bb5] uppercase">
-              Platform
+              Product
             </p>
             <ul className="space-y-2 text-[13px] text-[#cfd6e3]">
               <li>
-                <Link href="/platform" className="hover:text-white">
-                  Architecture Overview
+                <Link href="/" className="hover:text-white">
+                  Overview
                 </Link>
               </li>
               <li>
@@ -199,13 +198,8 @@ export function SiteFooter({ pinnedHash }: SiteFooterProps) {
                 </Link>
               </li>
               <li>
-                <Link href="/platform#pools" className="hover:text-white">
-                  Paired Pool Depth
-                </Link>
-              </li>
-              <li>
-                <Link href="/platform#mcp" className="hover:text-white">
-                  MCP Agent Interface
+                <Link href="/proofs" className="hover:text-white">
+                  Security &amp; Devnet Proofs
                 </Link>
               </li>
             </ul>
@@ -213,55 +207,27 @@ export function SiteFooter({ pinnedHash }: SiteFooterProps) {
 
           <div className="space-y-3">
             <p className="font-mono text-[11px] font-semibold tracking-[0.08em] text-[#8c9bb5] uppercase">
-              Solutions
+              Live APIs
             </p>
             <ul className="space-y-2 text-[13px] text-[#cfd6e3]">
               <li>
-                <Link href="/solutions#holders" className="hover:text-white">
-                  LST Holders
-                </Link>
-              </li>
-              <li>
-                <Link href="/solutions#treasuries" className="hover:text-white">
-                  DAO Treasuries
-                </Link>
-              </li>
-              <li>
-                <Link href="/solutions#analysts" className="hover:text-white">
-                  DeFi Tax Analysts
-                </Link>
-              </li>
-              <li>
-                <Link href="/solutions#agents" className="hover:text-white">
-                  Autonomous Agents
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <p className="font-mono text-[11px] font-semibold tracking-[0.08em] text-[#8c9bb5] uppercase">
-              Compliance
-            </p>
-            <ul className="space-y-2 text-[13px] text-[#cfd6e3]">
-              <li>
-                <Link href="/compliance" className="hover:text-white">
-                  Tax Methodology
-                </Link>
-              </li>
-              <li>
-                <Link href="/compliance#wash" className="hover:text-white">
-                  30-Day Twin Discipline
-                </Link>
-              </li>
-              <li>
-                <Link href="/compliance#form8949" className="hover:text-white">
-                  Form 8949 CSV Schema
-                </Link>
+                <a href="/api/snapshot" className="hover:text-white">
+                  GET /api/snapshot
+                </a>
               </li>
               <li>
                 <a href="/api/csv" className="hover:text-white">
-                  Download Sample CSV
+                  GET /api/csv (Form 8949)
+                </a>
+              </li>
+              <li>
+                <a href="/api/mcp" className="hover:text-white">
+                  POST /api/mcp (JSON-RPC)
+                </a>
+              </li>
+              <li>
+                <a href="/api/log" className="hover:text-white">
+                  GET /api/log
                 </a>
               </li>
             </ul>
@@ -269,35 +235,7 @@ export function SiteFooter({ pinnedHash }: SiteFooterProps) {
 
           <div className="space-y-3">
             <p className="font-mono text-[11px] font-semibold tracking-[0.08em] text-[#8c9bb5] uppercase">
-              Proofs
-            </p>
-            <ul className="space-y-2 text-[13px] text-[#cfd6e3]">
-              <li>
-                <Link href="/proofs" className="hover:text-white">
-                  Over-Cap Revert (0x1)
-                </Link>
-              </li>
-              <li>
-                <Link href="/proofs#rehearsal" className="hover:text-white">
-                  Devnet SPL Memo Audit
-                </Link>
-              </li>
-              <li>
-                <Link href="/proofs#honesty" className="hover:text-white">
-                  Real vs. Mocked Scope
-                </Link>
-              </li>
-              <li>
-                <Link href="/app#decision-log" className="hover:text-white">
-                  Decision Log
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <p className="font-mono text-[11px] font-semibold tracking-[0.08em] text-[#8c9bb5] uppercase">
-              Data &amp; Specs
+              Data &amp; Scope
             </p>
             <ul className="space-y-2 text-[13px] text-[#cfd6e3]">
               <li>
@@ -307,36 +245,21 @@ export function SiteFooter({ pinnedHash }: SiteFooterProps) {
                   rel="noreferrer"
                   className="text-[#33e9da] hover:underline"
                 >
-                  Data by Coingecko API
+                  Data by Coingecko API ↗
                 </a>
               </li>
-              <li>
-                <a href="/api/snapshot" className="hover:text-white">
-                  Live Snapshot JSON
-                </a>
+              <li className="text-[#8c9bb5]">
+                Informational only — not tax advice.
               </li>
-              <li>
-                <a href="/api/log" className="hover:text-white">
-                  Decision Log JSON
-                </a>
-              </li>
-              <li>
-                <a href="/api/mcp" className="hover:text-white">
-                  MCP Tools Endpoint
-                </a>
+              <li className="text-[#8c9bb5]">
+                Devnet rehearsal uses test SPL mints.
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-4 border-t border-white/12 pt-8 text-[12px] text-[#8c9bb5] sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-3">
-            <span>© 2026 {APP_NAME}</span>
-            <span>·</span>
-            <span>Informational only — not tax advice.</span>
-            <span>·</span>
-            <span>Devnet rehearsal uses test SPL mints.</span>
-          </div>
+        <div className="flex flex-col justify-between gap-4 border-t border-white/12 pt-6 text-[12px] text-[#8c9bb5] sm:flex-row sm:items-center">
+          <span>© 2026 {APP_NAME} · Solana LST Tax-Loss Harvester</span>
           <a
             href="https://www.coingecko.com/en/api"
             target="_blank"
