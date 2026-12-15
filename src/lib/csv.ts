@@ -1,8 +1,17 @@
 import { COINGECKO_ATTRIBUTION, TAX_DISCLAIMER } from "./config";
 import { EvaluationSummary } from "./types";
 
-function escapeCsvCell(val: string | number | null | undefined): string {
-  const s = val == null ? "" : String(val);
+export function escapeCsvCell(
+  val: string | number | null | undefined
+): string {
+  let s = val == null ? "" : String(val);
+  if (
+    s.length > 0 &&
+    /^[=+\-@\t\r]/.test(s) &&
+    !/^-?\d+(\.\d+)?$/.test(s)
+  ) {
+    s = `'${s}`;
+  }
   if (/[",\r\n]/.test(s)) {
     return `"${s.replace(/"/g, '""')}"`;
   }

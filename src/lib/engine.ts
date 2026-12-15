@@ -70,6 +70,58 @@ function isValidQuote(q: JupiterRoundTripQuote | undefined): q is JupiterRoundTr
   }
 }
 
+const ALLOWED_ASSETS = new Set<string>(["JitoSOL", "mSOL", "bSOL"]);
+
+function validateLotInput(lot: LotInput, serverUtcDate: string): void {
+  if (!lot || typeof lot !== "object" || Array.isArray(lot)) {
+    throw new Error("Each lot must be an object.");
+  }
+  if (
+    typeof lot.id !== "string" ||
+    lot.id.trim().length === 0 ||
+    lot.id.length > 64 ||
+    /^[=+\-@\t\r]/.test(lot.id)
+  ) {
+    throw new Error(
+      "Lot id must be a non-empty string (<= 64 chars) without leading formula characters."
+    );
+  }
+  if (typeof lot.asset !== "string" || !ALLOWED_ASSETS.has(lot.asset)) {
+    throw new Error("Unsupported asset: must be JitoSOL, mSOL, or bSOL.");
+  }
+  if (
+    typeof lot.quantity !== "number" ||
+    !Number.isFinite(lot.quantity) ||
+    lot.quantity <= 0
+  ) {
+    throw new Error(
+      `Lot ${lot.id} quantity must be a finite number > 0.`
+    );
+  }
+  if (
+    typeof lot.acquiredDateUtc !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(lot.acquiredDateUtc)
+  ) {
+    throw new Error(
+      `Lot ${lot.id} acquiredDateUtc must be a valid YYYY-MM-DD date.`
+    );
+  }
+  const parsedDate = new Date(`${lot.acquiredDateUtc}T00:00:00.000Z`);
+  if (
+    Number.isNaN(parsedDate.getTime()) ||
+    parsedDate.toISOString().slice(0, 10) !== lot.acquiredDateUtc
+  ) {
+    throw new Error(
+      `Lot ${lot.id} acquiredDateUtc is not a valid calendar date.`
+    );
+  }
+  if (lot.acquiredDateUtc > serverUtcDate) {
+    throw new Error(
+      `Lot ${lot.id} acquiredDateUtc (${lot.acquiredDateUtc}) cannot be in the future relative to ${serverUtcDate}.`
+    );
+  }
+}
+
 export function evaluateHarvestPlan(params: EngineParams): EvaluationSummary {
   const marginalTaxRatePct = clamp(
     params.marginalTaxRatePct ?? 25,
@@ -97,7 +149,15 @@ export function evaluateHarvestPlan(params: EngineParams): EvaluationSummary {
   );
 
   const { snapshot, activeCooldowns, lots } = params;
+  if (!Array.isArray(lots)) {
+    throw new Error("lots must be an array.");
+  }
+  if (lots.length > 500) {
+    throw new Error("Maximum 500 lots per evaluation request.");
+  }
+
   const serverUtcIso = snapshot.meta.serverUtcIso;
+  const serverUtcDate = serverUtcIso.slice(0, 10);
   const serverUtcMs = Date.parse(serverUtcIso);
   const solPriceUsd = snapshot.assets.SOL.priceUsd;
   const networkFeeUsd = Number(
@@ -107,6 +167,7 @@ export function evaluateHarvestPlan(params: EngineParams): EvaluationSummary {
   const results: EvaluatedLot[] = [];
 
   for (const lot of lots) {
+    validateLotInput(lot, serverUtcDate);
     const res = evaluateSingleLot(lot, {
       snapshot,
       activeCooldowns,

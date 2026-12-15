@@ -38,14 +38,42 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const body = (await req.json().catch(() => ({}))) as {
-      lotId?: string;
+    let body: {
+      lotId?: unknown;
       lots?: LotInput[];
       marginalTaxRatePct?: number;
       minBenefitToCostRatio?: number;
       washCooldownDays?: number;
       minPoolDepthMultiple?: number;
     };
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json(
+        { error: "Malformed JSON body." },
+        { status: 400 }
+      );
+    }
+
+    if (
+      !body ||
+      typeof body !== "object" ||
+      Array.isArray(body) ||
+      typeof body.lotId !== "string" ||
+      body.lotId.trim().length === 0
+    ) {
+      return NextResponse.json(
+        { error: "Missing required lotId." },
+        { status: 400 }
+      );
+    }
+
+    if (body.lots !== undefined && !Array.isArray(body.lots)) {
+      return NextResponse.json(
+        { error: "lots must be an array when provided." },
+        { status: 400 }
+      );
+    }
 
     const { snapshot } = await getActiveSnapshot({ refresh: false });
     const cdPath = path.resolve(process.cwd(), "data/cooldowns.json");
@@ -58,19 +86,25 @@ export async function POST(req: NextRequest) {
         ? body.lots
         : buildDefaultPresetLots(snapshot);
 
-    const summary = evaluateHarvestPlan({
-      lots,
-      marginalTaxRatePct: body.marginalTaxRatePct,
-      minBenefitToCostRatio: body.minBenefitToCostRatio,
-      washCooldownDays: body.washCooldownDays,
-      minPoolDepthMultiple: body.minPoolDepthMultiple,
-      activeCooldowns: cooldowns,
-      snapshot,
-    });
+    let summary;
+    try {
+      summary = evaluateHarvestPlan({
+        lots,
+        marginalTaxRatePct: body.marginalTaxRatePct,
+        minBenefitToCostRatio: body.minBenefitToCostRatio,
+        washCooldownDays: body.washCooldownDays,
+        minPoolDepthMultiple: body.minPoolDepthMultiple,
+        activeCooldowns: cooldowns,
+        snapshot,
+      });
+    } catch (err) {
+      return NextResponse.json(
+        { error: err instanceof Error ? err.message : "Invalid harvest parameters." },
+        { status: 400 }
+      );
+    }
 
-    const target = body.lotId
-      ? summary.results.find((r) => r.id === body.lotId)
-      : summary.results.find((r) => r.verdict === "HARVEST");
+    const target = summary.results.find((r) => r.id === body.lotId);
 
     if (!target || target.verdict !== "HARVEST") {
       return NextResponse.json(

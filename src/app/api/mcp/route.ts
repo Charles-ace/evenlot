@@ -40,12 +40,24 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  const rpc = (await req.json().catch(() => ({}))) as {
+  let rpc: {
     jsonrpc?: string;
     id?: string | number | null;
     method?: string;
-    params?: { name?: string; arguments?: Record<string, unknown> };
+    params?: { name?: string; arguments?: unknown };
   };
+  try {
+    rpc = await req.json();
+  } catch {
+    return NextResponse.json(
+      {
+        jsonrpc: "2.0",
+        id: null,
+        error: { code: -32700, message: "Parse error: malformed JSON." },
+      },
+      { status: 400 }
+    );
+  }
 
   const id = rpc.id ?? null;
 
@@ -71,46 +83,92 @@ export async function POST(req: NextRequest) {
 
   if (rpc.method === "tools/call") {
     const toolName = rpc.params?.name;
-    const args = rpc.params?.arguments || {};
+    const rawArgs = rpc.params?.arguments;
 
     if (toolName === "evaluate_lst_harvest") {
-      const { snapshot } = await getActiveSnapshot({ refresh: false });
-      const cdPath = path.resolve(process.cwd(), "data/cooldowns.json");
-      const cooldowns = fs.existsSync(cdPath)
-        ? (JSON.parse(fs.readFileSync(cdPath, "utf8")) as CooldownEntry[])
-        : [];
-      const lots =
-        Array.isArray(args.lots) && args.lots.length > 0
-          ? (args.lots as LotInput[])
-          : buildDefaultPresetLots(snapshot);
-      const summary = evaluateHarvestPlan({
-        lots,
-        marginalTaxRatePct:
-          typeof args.marginalTaxRatePct === "number"
-            ? args.marginalTaxRatePct
-            : undefined,
-        minBenefitToCostRatio:
-          typeof args.minBenefitToCostRatio === "number"
-            ? args.minBenefitToCostRatio
-            : undefined,
-        washCooldownDays:
-          typeof args.washCooldownDays === "number"
-            ? args.washCooldownDays
-            : undefined,
-        minPoolDepthMultiple:
-          typeof args.minPoolDepthMultiple === "number"
-            ? args.minPoolDepthMultiple
-            : undefined,
-        activeCooldowns: cooldowns,
-        snapshot,
-      });
-      return NextResponse.json({
-        jsonrpc: "2.0",
-        id,
-        result: {
-          content: [{ type: "text", text: JSON.stringify(summary) }],
-        },
-      });
+      if (
+        rawArgs !== undefined &&
+        (rawArgs === null || typeof rawArgs !== "object" || Array.isArray(rawArgs))
+      ) {
+        return NextResponse.json(
+          {
+            jsonrpc: "2.0",
+            id,
+            error: {
+              code: -32602,
+              message: "Invalid params: arguments must be an object.",
+            },
+          },
+          { status: 400 }
+        );
+      }
+      const argsObj = (rawArgs ?? {}) as Record<string, unknown>;
+      if (argsObj.lots !== undefined && !Array.isArray(argsObj.lots)) {
+        return NextResponse.json(
+          {
+            jsonrpc: "2.0",
+            id,
+            error: {
+              code: -32602,
+              message: "Invalid params: lots must be an array.",
+            },
+          },
+          { status: 400 }
+        );
+      }
+
+      try {
+        const { snapshot } = await getActiveSnapshot({ refresh: false });
+        const cdPath = path.resolve(process.cwd(), "data/cooldowns.json");
+        const cooldowns = fs.existsSync(cdPath)
+          ? (JSON.parse(fs.readFileSync(cdPath, "utf8")) as CooldownEntry[])
+          : [];
+        const lots =
+          Array.isArray(argsObj.lots) && argsObj.lots.length > 0
+            ? (argsObj.lots as LotInput[])
+            : buildDefaultPresetLots(snapshot);
+        const summary = evaluateHarvestPlan({
+          lots,
+          marginalTaxRatePct:
+            typeof argsObj.marginalTaxRatePct === "number"
+              ? argsObj.marginalTaxRatePct
+              : undefined,
+          minBenefitToCostRatio:
+            typeof argsObj.minBenefitToCostRatio === "number"
+              ? argsObj.minBenefitToCostRatio
+              : undefined,
+          washCooldownDays:
+            typeof argsObj.washCooldownDays === "number"
+              ? argsObj.washCooldownDays
+              : undefined,
+          minPoolDepthMultiple:
+            typeof argsObj.minPoolDepthMultiple === "number"
+              ? argsObj.minPoolDepthMultiple
+              : undefined,
+          activeCooldowns: cooldowns,
+          snapshot,
+        });
+        return NextResponse.json({
+          jsonrpc: "2.0",
+          id,
+          result: {
+            content: [{ type: "text", text: JSON.stringify(summary) }],
+          },
+        });
+      } catch (err) {
+        return NextResponse.json(
+          {
+            jsonrpc: "2.0",
+            id,
+            error: {
+              code: -32602,
+              message:
+                err instanceof Error ? err.message : "Invalid tool arguments.",
+            },
+          },
+          { status: 400 }
+        );
+      }
     }
 
     if (toolName === "get_harvest_log") {

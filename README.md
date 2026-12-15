@@ -14,7 +14,7 @@
 
 ```bash
 git clone https://github.com/Charles-ace/evenlot.git
-cd solana-lst-tax-harvester
+cd evenlot
 npm install
 cp .env.example .env.local
 ```

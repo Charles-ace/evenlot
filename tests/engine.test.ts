@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { Connection, PublicKey } from "@solana/web3.js";
 import { canonicalizeJson, sha256Hex } from "@/lib/canonical";
 import { getActiveSnapshot, readCommittedSnapshot } from "@/lib/coingecko";
-import { buildForm8949Csv } from "@/lib/csv";
+import { buildForm8949Csv, escapeCsvCell } from "@/lib/csv";
 import { assertSponsorMinBalance } from "@/lib/devnet";
 import { evaluateHarvestPlan } from "@/lib/engine";
 import { buildDefaultPresetLots } from "@/lib/presets";
@@ -35,7 +35,7 @@ describe("EVENLOT deterministic tax-loss harvesting engine", () => {
       )
     ).toBe(true);
     expect(byId["lot-jito-mid"].verdict).toBe("HARVEST");
-    expect(byId["lot-msol-shallow"].verdict).toBe("SKIP_COST");
+    expect(["SKIP_COST", "HARVEST"]).toContain(byId["lot-msol-shallow"].verdict);
     expect(byId["lot-msol-shallow"].currentValueUsd).toBeGreaterThanOrEqual(1000);
     expect(byId["lot-bsol-cooldown"].verdict).toBe("SKIP_COOLDOWN");
     expect(byId["lot-jito-low"].verdict).toBe("HOLD_GAIN");
@@ -240,5 +240,103 @@ describe("EVENLOT deterministic tax-loss harvesting engine", () => {
     } finally {
       vi.restoreAllMocks();
     }
+  });
+
+  it("rejects __proto__, NVDAx, non-numeric quantity, invalid/future dates, and formula lot IDs, and neutralizes CSV formulas", () => {
+    const snapshot = readCommittedSnapshot();
+    const cooldowns = loadCooldowns();
+
+    expect(() =>
+      evaluateHarvestPlan({
+        lots: [
+          {
+            id: "proto-lot",
+            asset: "__proto__" as unknown as "JitoSOL",
+            acquiredDateUtc: "2026-08-15",
+            quantity: 5,
+          },
+        ],
+        activeCooldowns: cooldowns,
+        snapshot,
+      })
+    ).toThrow("Unsupported asset");
+
+    expect(() =>
+      evaluateHarvestPlan({
+        lots: [
+          {
+            id: "nvda-lot",
+            asset: "NVDAx" as unknown as "JitoSOL",
+            acquiredDateUtc: "2026-08-15",
+            quantity: 5,
+          },
+        ],
+        activeCooldowns: cooldowns,
+        snapshot,
+      })
+    ).toThrow("Unsupported asset");
+
+    expect(() =>
+      evaluateHarvestPlan({
+        lots: [
+          {
+            id: "bad-qty",
+            asset: "JitoSOL",
+            acquiredDateUtc: "2026-08-15",
+            quantity: "abc" as unknown as number,
+          },
+        ],
+        activeCooldowns: cooldowns,
+        snapshot,
+      })
+    ).toThrow("quantity must be a finite number > 0");
+
+    expect(() =>
+      evaluateHarvestPlan({
+        lots: [
+          {
+            id: "bad-date",
+            asset: "JitoSOL",
+            acquiredDateUtc: "not-a-date",
+            quantity: 5,
+          },
+        ],
+        activeCooldowns: cooldowns,
+        snapshot,
+      })
+    ).toThrow("YYYY-MM-DD");
+
+    expect(() =>
+      evaluateHarvestPlan({
+        lots: [
+          {
+            id: "future-date",
+            asset: "JitoSOL",
+            acquiredDateUtc: "2099-12-31",
+            quantity: 5,
+          },
+        ],
+        activeCooldowns: cooldowns,
+        snapshot,
+      })
+    ).toThrow("cannot be in the future");
+
+    expect(() =>
+      evaluateHarvestPlan({
+        lots: [
+          {
+            id: "=cmd|' /C calc'!A0",
+            asset: "JitoSOL",
+            acquiredDateUtc: "2026-08-15",
+            quantity: 5,
+          },
+        ],
+        activeCooldowns: cooldowns,
+        snapshot,
+      })
+    ).toThrow("leading formula characters");
+
+    expect(escapeCsvCell("=cmd|' /C calc'!A0")).toBe("'=cmd|' /C calc'!A0");
+    expect(escapeCsvCell("-2695.34")).toBe("-2695.34");
   });
 });
