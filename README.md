@@ -6,7 +6,7 @@
 - **First Commit Date:** `14 Dec 2026` (built greenfield during the hackathon)
 - **Live App:** https://evenlot.vercel.app
 - **GitHub Repo:** https://github.com/Charles-ace/evenlot
-- **Demo Video (<= 3 min):** `[DEMO_VIDEO_URL]`
+- **Demo Video (<= 3 min):** https://youtu.be/Drz1i_NHs8c
 
 ---
 

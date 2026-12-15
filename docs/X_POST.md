@@ -8,7 +8,7 @@ Built **EVENLOT** for the @coingecko_api × @superteam Long Tail Hackathon (AI A
 - Scoped `SPL ApproveChecked` delegation + `SPL Memo` SHA-256 receipts on Devnet
 
 Live app: https://evenlot.vercel.app
-Demo: [DEMO_VIDEO_URL]
+Demo: https://youtu.be/Drz1i_NHs8c
 
 ## Post 2 — Security & MCP Proof
 Most AI finance demos ask for full wallet custody. **EVENLOT** enforces exact-amount `SPL ApproveChecked` caps on Solana:
