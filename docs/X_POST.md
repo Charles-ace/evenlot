@@ -7,7 +7,7 @@ Built **EVENLOT** for the @coingecko_api × @superteam Long Tail Hackathon (AI A
 - Exact round-trip slippage gates via Jupiter Swap v2
 - Scoped `SPL ApproveChecked` delegation + `SPL Memo` SHA-256 receipts on Devnet
 
-Live app: [LIVE_APP_URL]
+Live app: https://evenlot.vercel.app
 Demo: [DEMO_VIDEO_URL]
 
 ## Post 2 — Security & MCP Proof
@@ -15,4 +15,4 @@ Most AI finance demos ask for full wallet custody. **EVENLOT** enforces exact-am
 
 We proved on Devnet that even when an ATA holds `cap + 1` raw tokens, an agent attempting `cap + 1` fails with SPL Token `0x1` (`insufficient funds`). Plus live `/api/mcp` JSON-RPC tools & browser SHA-256 memo verification.
 
-Built with @coingecko_api & @superteam: [LIVE_APP_URL]
+Built with @coingecko_api & @superteam: https://evenlot.vercel.app

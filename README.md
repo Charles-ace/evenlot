@@ -4,7 +4,8 @@
 
 - **Track:** CoinGecko API × Superteam "Long Tail" — AI Agents track
 - **First Commit Date:** `14 Dec 2026` (built greenfield during the hackathon)
-- **Live App:** `[LIVE_APP_URL]`
+- **Live App:** https://evenlot.vercel.app
+- **GitHub Repo:** https://github.com/Charles-ace/evenlot
 - **Demo Video (<= 3 min):** `[DEMO_VIDEO_URL]`
 
 ---
@@ -12,7 +13,7 @@
 ## Quickstart
 
 ```bash
-git clone <YOUR_REPO_URL>
+git clone https://github.com/Charles-ace/evenlot.git
 cd solana-lst-tax-harvester
 npm install
 cp .env.example .env.local
