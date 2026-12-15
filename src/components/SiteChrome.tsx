@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { BrandMark } from "./BrandMark";
 import { APP_NAME } from "@/lib/config";
@@ -76,43 +76,22 @@ export function SiteHeader({ darkHero = false }: SiteHeaderProps) {
           })}
         </nav>
 
-        <div className="flex items-center gap-2.5">
-          <span
-            className={`hidden lg:inline-flex items-center gap-1.5 rounded-[4px] border px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.04em] ${
-              useDarkChrome
-                ? "border-white/15 bg-white/5 text-[#33e9da]"
-                : "border-[#e3e8ef] bg-[#f6f7fa] text-[#4f5d75]"
-            }`}
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#33e9da]" />
-            Devnet rehearsal · Test tokens (MOCKED)
-          </span>
-
-          <Link
-            href="/app"
-            className="btn-tactile inline-flex items-center gap-1.5 rounded-[4px] bg-[#c7175f] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#ad1252]"
-          >
-            Launch Console
-            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.75} />
-          </Link>
-
-          <button
-            type="button"
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMobileOpen((v) => !v)}
-            className={`inline-flex h-9 w-9 items-center justify-center rounded-[4px] border md:hidden ${
-              useDarkChrome
-                ? "border-white/15 text-white"
-                : "border-[#e3e8ef] text-[#0c1424]"
-            }`}
-          >
-            {mobileOpen ? (
-              <X className="h-4 w-4" strokeWidth={1.75} />
-            ) : (
-              <Menu className="h-4 w-4" strokeWidth={1.75} />
-            )}
-          </button>
-        </div>
+        <button
+          type="button"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          onClick={() => setMobileOpen((v) => !v)}
+          className={`inline-flex h-9 w-9 items-center justify-center rounded-[4px] border md:hidden ${
+            useDarkChrome
+              ? "border-white/15 text-white"
+              : "border-[#e3e8ef] text-[#0c1424]"
+          }`}
+        >
+          {mobileOpen ? (
+            <X className="h-4 w-4" strokeWidth={1.75} />
+          ) : (
+            <Menu className="h-4 w-4" strokeWidth={1.75} />
+          )}
+        </button>
       </div>
 
       {mobileOpen && (
@@ -146,9 +125,6 @@ export function SiteHeader({ darkHero = false }: SiteHeaderProps) {
                 </Link>
               );
             })}
-            <div className="mt-2 border-t border-current/10 pt-2 font-mono text-[10px] text-[#8c9bb5]">
-              Devnet rehearsal · Test tokens (MOCKED)
-            </div>
           </div>
         </div>
       )}

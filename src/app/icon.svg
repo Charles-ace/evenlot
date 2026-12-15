@@ -1,7 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#090b11" />
-  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#c7175f" stroke-opacity="0.45" stroke-width="2" />
-  <rect x="14" y="18" width="24" height="8" rx="4" fill="#ffffff" />
-  <rect x="26" y="38" width="24" height="8" rx="4" fill="#33e9da" />
-  <path d="M18 32H46" stroke="#c7175f" stroke-width="5" stroke-linecap="round" />
+  <defs>
+    <linearGradient id="enoch-rim" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c7175f" />
+      <stop offset="55%" stop-color="#7c1d6f" />
+      <stop offset="100%" stop-color="#3b2149" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#enoch-rim)" />
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#020202" />
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" />
+  <text
+    x="50%"
+    y="54%"
+    dominant-baseline="middle"
+    text-anchor="middle"
+    fill="#ffffff"
+    font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+    font-size="22"
+    font-weight="700"
+    letter-spacing="-1"
+  >
+    E<tspan fill="#c7175f">//</tspan>
+  </text>
 </svg>
