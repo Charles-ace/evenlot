@@ -1,0 +1,14 @@
+{
+  "sha256": "f05570027ec06df4200701e94f1270acc5ad725f8115ed0e98dce6a05f1c2152",
+  "canonicalJson": "{\"acquiredDateUtc\":\"2026-01-18\",\"agentPubkey\":\"3EnwnoZVvCmQB3VCcVVsjiGyCuqhqtgKFG3LVNRjW86R\",\"approveSignature\":\"2vHuLN8Q9pKSetUyaFzUVzK6GUUw89Qbs77LDtuKZjdSDHZUKLWqmVfLWN8fq88ngPrGFYT3RduTP9agU1iha4XE\",\"citations\":{\"acquiredDateUtc\":\"2026-01-18\",\"acquiredPriceUsd\":180.33376382857915,\"coingeckoAttribution\":\"Data by Coingecko API\",\"coingeckoEndpoint\":\"/coins/jito-staked-sol/market_chart/range\",\"jupiterBucketUsd\":2500,\"leg1Router\":\"metis\",\"livePriceUsd\":79.31,\"quotedAtUtc\":\"2026-12-19T11:48:42.000Z\",\"roundTripBps\":3.0184,\"twinPairedLiquidityUsd\":470207.85,\"twinTopPool\":\"8EzbUfvcRT1Q6RL462ekGkgqbxsPmwC5FMLQZhSPMjJ3\"},\"costBasisUsd\":4508.3441,\"currentValueUsd\":1982.75,\"disclaimer\":\"Informational only - not tax advice\",\"estimatedTaxSavingUsd\":631.3985,\"fromAsset\":\"JitoSOL\",\"harvestRawAmount\":\"25000000000\",\"lotId\":\"lot-jito-peak\",\"mode\":\"DEVNET_DELEGATED_REHEARSAL\",\"netBenefitUsd\":630.7994,\"ownerPubkey\":\"DnLCTRjRUxcYFZ18JVNxzdjvc2LuPMZRD8FDvJ4nUoaN\",\"quantity\":25,\"realizedLossUsd\":2525.5941,\"toAsset\":\"mSOL\",\"totalSwitchCostUsd\":0.5991,\"twinOutRawAmount\":\"23143145467\"}",
+  "approveSignature": "2vHuLN8Q9pKSetUyaFzUVzK6GUUw89Qbs77LDtuKZjdSDHZUKLWqmVfLWN8fq88ngPrGFYT3RduTP9agU1iha4XE",
+  "harvestSignature": "52qVKMbqTJh487sfMyJdSgfZmNyCFtaqzzfGkUtRaLuGi7K2F679TB6jwe9GobUgtrbv6Zs83WQakrnWA55o6dQZ",
+  "approveExplorerUrl": "https://explorer.solana.com/tx/2vHuLN8Q9pKSetUyaFzUVzK6GUUw89Qbs77LDtuKZjdSDHZUKLWqmVfLWN8fq88ngPrGFYT3RduTP9agU1iha4XE?cluster=devnet",
+  "harvestExplorerUrl": "https://explorer.solana.com/tx/52qVKMbqTJh487sfMyJdSgfZmNyCFtaqzzfGkUtRaLuGi7K2F679TB6jwe9GobUgtrbv6Zs83WQakrnWA55o6dQZ?cluster=devnet",
+  "onchainVerification": {
+    "slot": 534771608,
+    "blockTimeUtc": "2026-12-19T11:49:32.000Z",
+    "memoText": "f05570027ec06df4200701e94f1270acc5ad725f8115ed0e98dce6a05f1c2152",
+    "memoMatchesSha256": true
+  }
+}
