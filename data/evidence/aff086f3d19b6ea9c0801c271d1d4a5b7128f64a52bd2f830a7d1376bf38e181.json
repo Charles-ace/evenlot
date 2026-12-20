@@ -1,0 +1,14 @@
+{
+  "sha256": "aff086f3d19b6ea9c0801c271d1d4a5b7128f64a52bd2f830a7d1376bf38e181",
+  "canonicalJson": "{\"acquiredDateUtc\":\"2026-01-18\",\"agentPubkey\":\"3PJzwSmGrT71eJDadG6CofD4cLeaMDhWCe1BGocakz6G\",\"approveSignature\":\"3WgPyZUnXJ5pgHUJEeLAoQ6ddEoVYiNj7HeCUaJ2G9swugUKg1fHdkYzyKGX9RmjE33QWG6ZmAWX5BXonW6EhBy6\",\"citations\":{\"acquiredDateUtc\":\"2026-01-18\",\"acquiredPriceUsd\":180.33376382857915,\"coingeckoAttribution\":\"Data by Coingecko API\",\"coingeckoEndpoint\":\"/coins/jito-staked-sol/market_chart/range\",\"jupiterBucketUsd\":2500,\"leg1Router\":\"metis\",\"livePriceUsd\":78.68,\"quotedAtUtc\":\"2026-12-20T11:55:27.000Z\",\"roundTripBps\":2.8478,\"twinPairedLiquidityUsd\":466994.15,\"twinTopPool\":\"8EzbUfvcRT1Q6RL462ekGkgqbxsPmwC5FMLQZhSPMjJ3\"},\"costBasisUsd\":4508.3441,\"currentValueUsd\":1967,\"disclaimer\":\"Informational only - not tax advice\",\"estimatedTaxSavingUsd\":635.336,\"fromAsset\":\"JitoSOL\",\"harvestRawAmount\":\"25000000000\",\"lotId\":\"lot-jito-peak\",\"mode\":\"DEVNET_DELEGATED_REHEARSAL\",\"netBenefitUsd\":634.7752,\"ownerPubkey\":\"GPmdrUivaiePG6UHoYpQLW1EcaNYG2a7JgP7P9LEQVUx\",\"quantity\":25,\"realizedLossUsd\":2541.3441,\"toAsset\":\"mSOL\",\"totalSwitchCostUsd\":0.5608,\"twinOutRawAmount\":\"23132255367\"}",
+  "approveSignature": "3WgPyZUnXJ5pgHUJEeLAoQ6ddEoVYiNj7HeCUaJ2G9swugUKg1fHdkYzyKGX9RmjE33QWG6ZmAWX5BXonW6EhBy6",
+  "harvestSignature": "3SwdZN2VAAiZ7P5B8ogqCGT1UjQL5FKco5v6TvMPsWgQN4pkaML6wVNLuvf39r8jYqm7bxRRPTZDRunyJq91e6PN",
+  "approveExplorerUrl": "https://explorer.solana.com/tx/3WgPyZUnXJ5pgHUJEeLAoQ6ddEoVYiNj7HeCUaJ2G9swugUKg1fHdkYzyKGX9RmjE33QWG6ZmAWX5BXonW6EhBy6?cluster=devnet",
+  "harvestExplorerUrl": "https://explorer.solana.com/tx/3SwdZN2VAAiZ7P5B8ogqCGT1UjQL5FKco5v6TvMPsWgQN4pkaML6wVNLuvf39r8jYqm7bxRRPTZDRunyJq91e6PN?cluster=devnet",
+  "onchainVerification": {
+    "slot": 535133791,
+    "blockTimeUtc": "2026-12-20T11:56:17.000Z",
+    "memoText": "aff086f3d19b6ea9c0801c271d1d4a5b7128f64a52bd2f830a7d1376bf38e181",
+    "memoMatchesSha256": true
+  }
+}
