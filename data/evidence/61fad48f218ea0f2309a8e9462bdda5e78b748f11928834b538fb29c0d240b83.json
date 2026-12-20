@@ -1,0 +1,14 @@
+{
+  "sha256": "61fad48f218ea0f2309a8e9462bdda5e78b748f11928834b538fb29c0d240b83",
+  "canonicalJson": "{\"acquiredDateUtc\":\"2026-01-18\",\"agentPubkey\":\"31q9wtpUPXEixSQ1Ces1N26M1hipske53yKFskMb95RR\",\"approveSignature\":\"5CHTgfEofwpU87WEs9duwbi4Ms53Rqw53nTwCsP5A6jAPKoV3CGgp3Djjk2H6MKqdiKFhYEuJAyfG59m4tAyuw9W\",\"citations\":{\"acquiredDateUtc\":\"2026-01-18\",\"acquiredPriceUsd\":180.33376382857915,\"coingeckoAttribution\":\"Data by Coingecko API\",\"coingeckoEndpoint\":\"/coins/jito-staked-sol/market_chart/range\",\"jupiterBucketUsd\":2500,\"leg1Router\":\"metis\",\"livePriceUsd\":78,\"quotedAtUtc\":\"2026-12-20T04:39:32.000Z\",\"roundTripBps\":2.9679,\"twinPairedLiquidityUsd\":463130.23,\"twinTopPool\":\"8EzbUfvcRT1Q6RL462ekGkgqbxsPmwC5FMLQZhSPMjJ3\"},\"costBasisUsd\":4508.3441,\"currentValueUsd\":1950,\"disclaimer\":\"Informational only - not tax advice\",\"estimatedTaxSavingUsd\":639.586,\"fromAsset\":\"JitoSOL\",\"harvestRawAmount\":\"25000000000\",\"lotId\":\"lot-jito-peak\",\"mode\":\"DEVNET_DELEGATED_REHEARSAL\",\"netBenefitUsd\":639.0067,\"ownerPubkey\":\"257yA1CCNkLHhdD1vixMAYYkJuVyGy9nEDAwNUmEruZ4\",\"quantity\":25,\"realizedLossUsd\":2558.3441,\"toAsset\":\"mSOL\",\"totalSwitchCostUsd\":0.5793,\"twinOutRawAmount\":\"23133070073\"}",
+  "approveSignature": "5CHTgfEofwpU87WEs9duwbi4Ms53Rqw53nTwCsP5A6jAPKoV3CGgp3Djjk2H6MKqdiKFhYEuJAyfG59m4tAyuw9W",
+  "harvestSignature": "3bRSAKosNcRgPrB5Jm1Njpkj7buqAKAB6sjFQZ5oDZSqnpCT8pC4V3gXAweXrjpLjq2epLRhPeFYrn97Trp967Z1",
+  "approveExplorerUrl": "https://explorer.solana.com/tx/5CHTgfEofwpU87WEs9duwbi4Ms53Rqw53nTwCsP5A6jAPKoV3CGgp3Djjk2H6MKqdiKFhYEuJAyfG59m4tAyuw9W?cluster=devnet",
+  "harvestExplorerUrl": "https://explorer.solana.com/tx/3bRSAKosNcRgPrB5Jm1Njpkj7buqAKAB6sjFQZ5oDZSqnpCT8pC4V3gXAweXrjpLjq2epLRhPeFYrn97Trp967Z1?cluster=devnet",
+  "onchainVerification": {
+    "slot": 535024660,
+    "blockTimeUtc": "2026-12-20T04:40:26.000Z",
+    "memoText": "61fad48f218ea0f2309a8e9462bdda5e78b748f11928834b538fb29c0d240b83",
+    "memoMatchesSha256": true
+  }
+}
