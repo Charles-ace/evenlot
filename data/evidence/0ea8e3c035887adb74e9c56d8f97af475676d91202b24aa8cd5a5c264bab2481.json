@@ -1,0 +1,14 @@
+{
+  "sha256": "0ea8e3c035887adb74e9c56d8f97af475676d91202b24aa8cd5a5c264bab2481",
+  "canonicalJson": "{\"acquiredDateUtc\":\"2026-01-18\",\"agentPubkey\":\"4871PkruSvWBUdfJBGuQgChuRDHTPpjTFtdPgZYdhbNF\",\"approveSignature\":\"5A2hJgGrw9RZExuwSb9dWdTuUcM5Bv9LnjXRhzb6QUpCkv8NDSKQvAM2yUE6NZqD4H65CB6xEbH9gtneAYX98LHY\",\"citations\":{\"acquiredDateUtc\":\"2026-01-18\",\"acquiredPriceUsd\":180.33376382857915,\"coingeckoAttribution\":\"Data by Coingecko API\",\"coingeckoEndpoint\":\"/coins/jito-staked-sol/market_chart/range\",\"jupiterBucketUsd\":2500,\"leg1Router\":\"metis\",\"livePriceUsd\":78,\"quotedAtUtc\":\"2026-12-21T05:05:39.000Z\",\"roundTripBps\":2.6108,\"twinPairedLiquidityUsd\":462789.75,\"twinTopPool\":\"8EzbUfvcRT1Q6RL462ekGkgqbxsPmwC5FMLQZhSPMjJ3\"},\"costBasisUsd\":4508.3441,\"currentValueUsd\":1950,\"disclaimer\":\"Informational only - not tax advice\",\"estimatedTaxSavingUsd\":639.586,\"fromAsset\":\"JitoSOL\",\"harvestRawAmount\":\"25000000000\",\"lotId\":\"lot-jito-peak\",\"mode\":\"DEVNET_DELEGATED_REHEARSAL\",\"netBenefitUsd\":639.0763,\"ownerPubkey\":\"JDtjce8jXGfhg4wAczqu8KPKjxv99nMuwV6Sm7Uk7Edd\",\"quantity\":25,\"realizedLossUsd\":2558.3441,\"toAsset\":\"mSOL\",\"totalSwitchCostUsd\":0.5097,\"twinOutRawAmount\":\"23126624707\"}",
+  "approveSignature": "5A2hJgGrw9RZExuwSb9dWdTuUcM5Bv9LnjXRhzb6QUpCkv8NDSKQvAM2yUE6NZqD4H65CB6xEbH9gtneAYX98LHY",
+  "harvestSignature": "xg7SHgWnqqwHUJ9yog1GhAnPdVXiiAEmXLnRAk8bhX52KCbXfmK8CNkZbJymYpZAf77aukKeHNLxoa2Co1qvMNj",
+  "approveExplorerUrl": "https://explorer.solana.com/tx/5A2hJgGrw9RZExuwSb9dWdTuUcM5Bv9LnjXRhzb6QUpCkv8NDSKQvAM2yUE6NZqD4H65CB6xEbH9gtneAYX98LHY?cluster=devnet",
+  "harvestExplorerUrl": "https://explorer.solana.com/tx/xg7SHgWnqqwHUJ9yog1GhAnPdVXiiAEmXLnRAk8bhX52KCbXfmK8CNkZbJymYpZAf77aukKeHNLxoa2Co1qvMNj?cluster=devnet",
+  "onchainVerification": {
+    "slot": 535391817,
+    "blockTimeUtc": "2026-12-21T05:06:30.000Z",
+    "memoText": "0ea8e3c035887adb74e9c56d8f97af475676d91202b24aa8cd5a5c264bab2481",
+    "memoMatchesSha256": true
+  }
+}
