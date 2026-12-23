@@ -621,5 +621,30 @@
     "harvestSignature": "44QwUiYxGyjyiv8XogHWmGfHR2yimz3XZeuqZAgHAP7n6EASy29uAt577XoGikQvCsLv9j8DdZrq2gQ8LqUvCKhG",
     "blockTimeUtc": "2026-12-23T05:44:24.000Z",
     "evidenceId": "6e562e995bd7a896c01f1966b0b5a29a0bfe95828b1fc8d76a6d35168061d207"
+  },
+  {
+    "id": "sweep-1798032640",
+    "type": "AUTONOMOUS_SWEEP",
+    "timestampUtc": "2026-12-23T13:30:40.000Z",
+    "counts": {
+      "HARVEST": 2,
+      "SKIP_COST": 1,
+      "SKIP_COOLDOWN": 1,
+      "HOLD_GAIN": 1
+    },
+    "totalNetBenefitUsd": 1147.01,
+    "topEligibleLot": {
+      "id": "lot-jito-peak",
+      "fromAsset": "JitoSOL",
+      "toAsset": "mSOL",
+      "realizedLossUsd": 2568.0941,
+      "estimatedTaxSavingUsd": 642.0235,
+      "netBenefitUsd": 641.5335
+    },
+    "coingeckoAttribution": "Data by Coingecko API",
+    "approveSignature": "45y6UZCUTjzWmRTbBi8393zWnc5Gm6JnANMPoHytn7hTkPXpW8QwWwme6axGM7i2aVdLh7ha5bD7MkxyigB67GPm",
+    "harvestSignature": "3S9Zt3mP6Gk9v2T2VfqjmsSvJBnLodTTNUrDqeKVY6K7BsquKWesVD2L4z3nSKezxkHxHGikLac7e9EkkD1mtXCM",
+    "blockTimeUtc": "2026-12-23T13:31:44.000Z",
+    "evidenceId": "b8d2cddb32ad9ffc5b41a09bd692e530bedfc1b2d8c4fd21527a4609d68cd550"
   }
 ]
