@@ -1,13 +1,5 @@
 [
   {
-    "id": "snapshot-1797278165",
-    "type": "SNAPSHOT_REFRESH",
-    "timestampUtc": "2026-12-14T19:56:05.000Z",
-    "keyMode": "PRO",
-    "coingeckoAttribution": "Data by Coingecko API",
-    "summary": "Refreshed live CoinGecko (PRO) + Jupiter Swap v2 snapshot for SOL, JitoSOL, mSOL, bSOL."
-  },
-  {
     "id": "56074bcdc819a22c654f07d4deb0f9c3f439b13628acaa73e9d8719923f7e42d",
     "type": "DELEGATED_HARVEST_REHEARSAL",
     "timestampUtc": "2026-12-14T20:00:29.000Z",
@@ -721,5 +713,30 @@
     "harvestSignature": "hrAzpDYxPxw9AjoeaxjAPnd4uH2LPZn7kjYreaNmbBWd6o43gEq69ALZYrJSPqaGMzy96cKB8YsXxT7117N69cT",
     "blockTimeUtc": "2026-12-24T13:39:42.000Z",
     "evidenceId": "206c66cc822eb5ea835d72157a80c16fb5d6bac01649e63664f8d075af360c8b"
+  },
+  {
+    "id": "sweep-1798152133",
+    "type": "AUTONOMOUS_SWEEP",
+    "timestampUtc": "2026-12-24T22:42:13.000Z",
+    "counts": {
+      "HARVEST": 2,
+      "SKIP_COST": 1,
+      "SKIP_COOLDOWN": 1,
+      "HOLD_GAIN": 1
+    },
+    "totalNetBenefitUsd": 1155.91,
+    "topEligibleLot": {
+      "id": "lot-jito-peak",
+      "fromAsset": "JitoSOL",
+      "toAsset": "mSOL",
+      "realizedLossUsd": 2503.5941,
+      "estimatedTaxSavingUsd": 625.8985,
+      "netBenefitUsd": 625.4997
+    },
+    "coingeckoAttribution": "Data by Coingecko API",
+    "approveSignature": "5nWrFebKFBTEXoWpcvwzqU4Eyhz62orWHQ1sWXobtt5J4x9J9W1eXbyzKvfmGyzNfCN1Gn1DX4BtZ3zWevr6SC4p",
+    "harvestSignature": "4MkeptuXC5eifzfnbbEkPK782ebPCFiZFR7SmCKg8CQ8ZgAcFCh6UxUvonjMiTxuXBpJv9pgLiWG4VRBMGqaKSDg",
+    "blockTimeUtc": "2026-12-24T22:43:15.000Z",
+    "evidenceId": "d4160fb443764a2f158ce6f71fcc0a368120ff5cbd9cb4059c1c30b3e7ecec54"
   }
 ]
