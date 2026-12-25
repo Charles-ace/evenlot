@@ -1,20 +1,5 @@
 [
   {
-    "id": "56074bcdc819a22c654f07d4deb0f9c3f439b13628acaa73e9d8719923f7e42d",
-    "type": "DELEGATED_HARVEST_REHEARSAL",
-    "timestampUtc": "2026-12-14T20:00:29.000Z",
-    "lotId": "lot-jito-peak",
-    "fromAsset": "JitoSOL",
-    "toAsset": "bSOL",
-    "realizedLossUsd": 2635.0941,
-    "estimatedTaxSavingUsd": 658.7735,
-    "netBenefitUsd": 658.3569,
-    "approveSignature": "44GLMiEdU9AormxNZZC115we55zFbNjGD5PefFsUAFueAutcF4dHha72JhdjvnXuW4dS85fmBNPPXVxTot2WzJj1",
-    "harvestSignature": "3xAe65By9agKXrbEh2KDYpyRhhBwPm6DwB9bXv2nKuLjms3mXizCe8Qg5NLYiWHDgDPHwyHHxHwkYK7xmhS9bpgc",
-    "evidenceId": "56074bcdc819a22c654f07d4deb0f9c3f439b13628acaa73e9d8719923f7e42d",
-    "coingeckoAttribution": "Data by Coingecko API"
-  },
-  {
     "id": "sweep-1797323783",
     "type": "AUTONOMOUS_SWEEP",
     "timestampUtc": "2026-12-15T08:36:23.000Z",
@@ -738,5 +723,30 @@
     "harvestSignature": "4MkeptuXC5eifzfnbbEkPK782ebPCFiZFR7SmCKg8CQ8ZgAcFCh6UxUvonjMiTxuXBpJv9pgLiWG4VRBMGqaKSDg",
     "blockTimeUtc": "2026-12-24T22:43:15.000Z",
     "evidenceId": "d4160fb443764a2f158ce6f71fcc0a368120ff5cbd9cb4059c1c30b3e7ecec54"
+  },
+  {
+    "id": "sweep-1798177010",
+    "type": "AUTONOMOUS_SWEEP",
+    "timestampUtc": "2026-12-25T05:36:50.000Z",
+    "counts": {
+      "HARVEST": 2,
+      "SKIP_COST": 1,
+      "SKIP_COOLDOWN": 1,
+      "HOLD_GAIN": 1
+    },
+    "totalNetBenefitUsd": 1129.78,
+    "topEligibleLot": {
+      "id": "lot-jito-peak",
+      "fromAsset": "JitoSOL",
+      "toAsset": "mSOL",
+      "realizedLossUsd": 2478.8441,
+      "estimatedTaxSavingUsd": 619.711,
+      "netBenefitUsd": 619.1678
+    },
+    "coingeckoAttribution": "Data by Coingecko API",
+    "approveSignature": "3SYHszUsEq4oEz7YrPJPELT6BJuxpDQ9guu2cMTGnTfBCUwsfSxgxiXxaVr4FM7hbDuzyKUHuhGSHiZa6BPgCpM2",
+    "harvestSignature": "1fQLEyDvJVF1HXQAPq7XXTSjMecJVmqKcXcZ1UUrCNHj7xp9sqCxdgUDfRneqY6Gg5b7LgmqpUQX373wWyqAZg8",
+    "blockTimeUtc": "2026-12-25T05:37:54.000Z",
+    "evidenceId": "bc59d5c46eeee7fe10c9ed2866b68f56c48881447ea09ffc1920b9dba67fe104"
   }
 ]
