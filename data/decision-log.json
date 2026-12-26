@@ -1,30 +1,5 @@
 [
   {
-    "id": "sweep-1797465351",
-    "type": "AUTONOMOUS_SWEEP",
-    "timestampUtc": "2026-12-16T23:55:51.000Z",
-    "counts": {
-      "HARVEST": 3,
-      "SKIP_COST": 0,
-      "SKIP_COOLDOWN": 1,
-      "HOLD_GAIN": 1
-    },
-    "totalNetBenefitUsd": 1325.15,
-    "topEligibleLot": {
-      "id": "lot-jito-peak",
-      "fromAsset": "JitoSOL",
-      "toAsset": "mSOL",
-      "realizedLossUsd": 2727.3441,
-      "estimatedTaxSavingUsd": 681.836,
-      "netBenefitUsd": 681.3242
-    },
-    "coingeckoAttribution": "Data by Coingecko API",
-    "approveSignature": "2tfhAuRrmKNBssp2CyGbLgnQza2QwBXtMMpgzozQyQegL5LNzr6kg8yjXEnt9i1mxudjvvvC7okEBX2VkHCoBCtP",
-    "harvestSignature": "5aRDpj3VFjjWsiuzrrgWFW19aLznEtPqfAyGi8FwbA7hdKC7cvhkuRFGVNii1ktX5TqAf2nTpMpqzA9K8rSn2q53",
-    "blockTimeUtc": "2026-12-16T23:56:54.000Z",
-    "evidenceId": "0ca8abce39b0b20eeb61d88a4537fce1125a0014af411588186c5677c2eb90c6"
-  },
-  {
     "id": "sweep-1797485857",
     "type": "AUTONOMOUS_SWEEP",
     "timestampUtc": "2026-12-17T05:37:37.000Z",
@@ -748,5 +723,30 @@
     "harvestSignature": "2HrPpA1AXVqZpNJnzfn8VmcPgp735Qw5xQ2sMowvsMd5GgahYmu7KqXVVyAw3pCSb2xSiqTYP82oxPhUmZAGc6ZB",
     "blockTimeUtc": "2026-12-26T05:32:55.000Z",
     "evidenceId": "5e0e4a21b7b504bfa8ce8ea1bf5727bf2f571a97b9cf3d7f7b06312cdf89ef47"
+  },
+  {
+    "id": "sweep-1798289274",
+    "type": "AUTONOMOUS_SWEEP",
+    "timestampUtc": "2026-12-26T12:47:54.000Z",
+    "counts": {
+      "HARVEST": 3,
+      "SKIP_COST": 0,
+      "SKIP_COOLDOWN": 1,
+      "HOLD_GAIN": 1
+    },
+    "totalNetBenefitUsd": 1114.39,
+    "topEligibleLot": {
+      "id": "lot-jito-peak",
+      "fromAsset": "JitoSOL",
+      "toAsset": "mSOL",
+      "realizedLossUsd": 2536.8441,
+      "estimatedTaxSavingUsd": 634.211,
+      "netBenefitUsd": 633.7117
+    },
+    "coingeckoAttribution": "Data by Coingecko API",
+    "approveSignature": "5N2ks5shCWUMYcRQft7j6LT2p3E9niaZKYUhkcmsjfEYwJoQ32SntCEVhQhGuHPe6gfj7TXF8emVuTGuNBSSHhpG",
+    "harvestSignature": "5byzTfowa38HLMdGdXruXwt8kyGT6yS7us97AzmybpmxZPCmhGWKoPihvTdRN7ZG7ktxu7i5HF34cHriusgNxKD3",
+    "blockTimeUtc": "2026-12-26T12:48:57.000Z",
+    "evidenceId": "ef9e5f21ab898368aab0c39b648348469fe1ba77ee023736c79907dd98b3cc7b"
   }
 ]
