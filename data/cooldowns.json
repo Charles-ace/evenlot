@@ -1,8 +1,8 @@
 [
   {
     "asset": "bSOL",
-    "lastRotatedUtc": "2026-12-16T21:37:57.000Z",
-    "cooldownUntilUtc": "2027-01-15T21:37:57.000Z",
+    "lastRotatedUtc": "2026-12-17T05:21:24.000Z",
+    "cooldownUntilUtc": "2027-01-16T05:21:24.000Z",
     "reason": "Prior tax-lot rotation into JitoSOL (10 days ago)"
   }
 ]
