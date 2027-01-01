@@ -1,0 +1,14 @@
+{
+  "sha256": "a1c740f93d627d2a02722284dc107bb19943c9f7e6e5855fb79836727e15b2f6",
+  "canonicalJson": "{\"acquiredDateUtc\":\"2026-01-18\",\"agentPubkey\":\"4wyd7RG5yHtb8Zt9UW8UG9hSu7xbN4wVpWog9r7T6YUN\",\"approveSignature\":\"4CqCZrdYrxQSVQeHYgMp4g8Xp5P6jNGhAs9go7W5pZ8MAZzZWLtfPMjDaJupRRUeegkNNLr7ksYv58U3EtD1kGeQ\",\"citations\":{\"acquiredDateUtc\":\"2026-01-18\",\"acquiredPriceUsd\":180.33376382857915,\"coingeckoAttribution\":\"Data by Coingecko API\",\"coingeckoEndpoint\":\"/coins/jito-staked-sol/market_chart/range\",\"jupiterBucketUsd\":2500,\"leg1Router\":\"metis\",\"livePriceUsd\":79.02,\"quotedAtUtc\":\"2027-01-01T06:22:26.000Z\",\"roundTripBps\":2.4054,\"twinPairedLiquidityUsd\":434341.34,\"twinTopPool\":\"8EzbUfvcRT1Q6RL462ekGkgqbxsPmwC5FMLQZhSPMjJ3\"},\"costBasisUsd\":4508.3441,\"currentValueUsd\":1975.5,\"disclaimer\":\"Informational only - not tax advice\",\"estimatedTaxSavingUsd\":633.211,\"fromAsset\":\"JitoSOL\",\"harvestRawAmount\":\"25000000000\",\"lotId\":\"lot-jito-peak\",\"mode\":\"DEVNET_DELEGATED_REHEARSAL\",\"netBenefitUsd\":632.7352,\"ownerPubkey\":\"ABKZsFPu8avjMPA98BzA5GcpytLie4R4VopWGhvBdvXw\",\"quantity\":25,\"realizedLossUsd\":2532.8441,\"toAsset\":\"mSOL\",\"totalSwitchCostUsd\":0.4758,\"twinOutRawAmount\":\"23129711153\"}",
+  "approveSignature": "4CqCZrdYrxQSVQeHYgMp4g8Xp5P6jNGhAs9go7W5pZ8MAZzZWLtfPMjDaJupRRUeegkNNLr7ksYv58U3EtD1kGeQ",
+  "harvestSignature": "5cdWdPy9oEgtqip7kPkSLJpmGWdp9BCXwFGD93rVVoVcM1KDBu5jBHzx1yG8xfVovEvwfKXko5bPgLkq3mLtoVba",
+  "approveExplorerUrl": "https://explorer.solana.com/tx/4CqCZrdYrxQSVQeHYgMp4g8Xp5P6jNGhAs9go7W5pZ8MAZzZWLtfPMjDaJupRRUeegkNNLr7ksYv58U3EtD1kGeQ?cluster=devnet",
+  "harvestExplorerUrl": "https://explorer.solana.com/tx/5cdWdPy9oEgtqip7kPkSLJpmGWdp9BCXwFGD93rVVoVcM1KDBu5jBHzx1yG8xfVovEvwfKXko5bPgLkq3mLtoVba?cluster=devnet",
+  "onchainVerification": {
+    "slot": 539378728,
+    "blockTimeUtc": "2027-01-01T06:23:17.000Z",
+    "memoText": "a1c740f93d627d2a02722284dc107bb19943c9f7e6e5855fb79836727e15b2f6",
+    "memoMatchesSha256": true
+  }
+}
